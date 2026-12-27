@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.6</title>
+<title>记忆小助手 V1.7</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -14,21 +14,32 @@ header{background:var(--red);color:#fff;padding:21px 18px;border-radius:0 0 22px
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f6f7fa;border-radius:12px;padding:12px}.stat b{display:block;font-size:24px;color:var(--red)}
 button{border:0;border-radius:11px;padding:12px 14px;font-size:15px;font-weight:650;background:#edf0f5;color:#26303a;cursor:pointer;min-height:44px}button.primary{background:var(--red);color:#fff}button.good{background:#e0f6e8;color:#116238}button.bad{background:#ffe5e5;color:#a52222}button:disabled{opacity:.42;cursor:not-allowed}
 input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;padding:12px;width:100%;background:#fff;color:#20252c}textarea{min-height:92px;resize:vertical}label{display:block;font-size:14px;font-weight:650;margin:12px 0 6px}.muted,.note,small{color:var(--muted)}.note{font-size:13px;line-height:1.6;margin:7px 0}.hidden{display:none!important}.pill{display:inline-block;background:#fce8eb;color:#9e1d30;padding:5px 10px;border-radius:99px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.question{border-bottom:1px solid #edf0f4;padding:13px 0}.question:last-child{border:0}.answer{background:#f4f7fb;padding:11px;border-radius:9px;margin:9px 0;white-space:pre-line}.listitem{padding:12px 0;border-bottom:1px solid #eee}.listitem:last-child{border:0}.bigtime{font-size:27px;font-weight:750;color:var(--red)}.preview{background:#f7f8fa;border-radius:10px;padding:11px;margin-top:9px;line-height:1.8}.field-help{font-size:12px;color:#68717d;line-height:1.55;margin:5px 0}.tag{display:inline-block;padding:3px 8px;border-radius:7px;background:#f0f2f5;font-size:12px;color:#58616c;margin-right:5px}.print-only{display:none}
+.preview-screen{position:fixed;inset:0;z-index:1000;overflow:auto;background:#f1f3f6;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 20px)}
+.preview-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f1f3f6;padding:4px 0 10px}
+.preview-toolbar strong{font-size:14px;white-space:nowrap}
+.preview-paper{max-width:900px;min-height:80vh;margin:0 auto;background:#fff;padding:12mm;box-shadow:0 2px 16px #0001;color:#111;font-size:10.5pt;line-height:1}
+.preview-paper .sheet h2{font-size:16px;text-align:center;margin:0 0 12px}.preview-paper .print-meta{font-size:12px;margin:0 0 10px}.preview-paper .print-group{border:1px solid #bbb;border-radius:8px;padding:10px;margin:0 0 10px}.preview-paper .print-group-title{font-weight:700;margin:0 0 8px}.preview-paper .print-q{padding:7px 0;border-bottom:1px solid #ddd;white-space:pre-line;line-height:1.5}.preview-paper .print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.preview-paper .print-foot{font-size:12px;line-height:1.3;margin-top:8px;color:#444}
+.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}
+.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}
+.en-print-table th:first-child,.en-print-table td:first-child{width:42%}
+.en-print-table tbody td{height:11mm}
+.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}
+@media(max-width:600px){.preview-paper{padding:6mm}.preview-toolbar button{padding:10px;font-size:13px}}
 @media(min-width:800px){.app{padding-left:28px;padding-right:28px}header{margin-left:-28px;margin-right:-28px}.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}}
 @media(max-width:430px){.app{padding-left:11px;padding-right:11px}header{margin-left:-11px;margin-right:-11px}.tabs button{min-width:calc(50% - 5px)}.card{padding:14px}.grid{gap:8px}}
-@media print{@page{size:A4;margin:10mm}body{background:#fff}.app{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}.print-group{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid}.print-group-title{font-size:10.5pt;font-weight:700;margin:0 0 2mm}.print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}}
+@media print{@page{size:A4;margin:10mm}body{background:#fff}.app,.preview-screen{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}.print-group{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid}.print-group-title{font-size:10.5pt;font-weight:700;margin:0 0 2mm}.print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}.en-print-table th:first-child,.en-print-table td:first-child{width:42%}.en-print-table tbody td{height:11mm}.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.6 · 关联词语可选 · 拼音默写 · 紧凑打印</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.7 · 盲测动态复习 · 新词随到期项练习 · 英文表格打印</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
 <section id="home">
  <div class="card">
   <div class="row between"><div><h2>今天的学习</h2><span class="pill" id="modeLabel">中文模式</span></div><select id="mode" style="width:125px"><option value="zh">中文</option><option value="en">英文</option></select></div>
-  <div class="grid"><div class="stat"><small>今日到期项目</small><b id="dueCount">0</b></div><div class="stat"><small>本次用时</small><b id="timer">00:00</b></div></div>
+  <div class="grid"><div class="stat"><small>今日可练习项目</small><b id="dueCount">0</b></div><div class="stat"><small>本次用时</small><b id="timer">00:00</b></div></div>
   <p class="note" id="homeNote">每组固定5个复习项目；一个项目可包含多个空格。默认20分钟，可自行调整。</p>
   <div class="actions"><button class="primary" id="startBtn">开始今日盲测</button><button id="printBtn">🖨 打印今日默写卷</button></div>
  </div>
@@ -100,6 +111,14 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 </section>
 </div>
 <div class="print-only" id="printArea"></div>
+<div id="previewScreen" class="preview-screen hidden" role="dialog" aria-modal="true" aria-label="默写内容预览">
+ <div class="preview-toolbar">
+  <button id="previewBackBtn">← 返回今日复习</button>
+  <strong>本次默写预览</strong>
+  <button id="previewDoPrintBtn" class="primary">打印</button>
+ </div>
+ <div id="previewContent" class="preview-paper"></div>
+</div>
 <script>
 'use strict';
 const KEY='memory_helper_v1';
@@ -116,7 +135,14 @@ function splitWords(s){return String(s||'').split(/[，,、;；\n]/).map(x=>x.tr
 function parseChars(s){return Array.from(String(s||'').replace(/[\s，,、;；|]+/g,'/').split('/').map(x=>x.trim()).filter(Boolean).join(''))}
 function isMode(i){return mode==='en'?i.type==='en':i.type!=='en'}
 function due(){return db.items.filter(i=>isMode(i)&&(i.next||dateAt())<=dateAt()).sort((a,b)=>(b.fail||0)-(a.fail||0)||(a.next||'').localeCompare(b.next||''))}
-function candidates(){const d=due();return d.length?d:db.items.filter(isMode).sort((a,b)=>(b.fail||0)-(a.fail||0)||(a.next||'').localeCompare(b.next||''))}
+function candidates(){
+ const dueItems=due(),dueIds=new Set(dueItems.map(i=>i.id));
+ // Newly added/imported items join today's blind test after all due reviews.
+ // Previously tested items only return when their next-review date is due.
+ const fresh=db.items.filter(i=>isMode(i)&&Number(i.seen||0)===0&&!dueIds.has(i.id))
+  .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
+ return dueItems.concat(fresh);
+}
 function selectedCandidates(){const n=Math.max(1,Math.min(30,Number($('printGroups')?.value||db.settings?.printGroups)||3));return candidates().slice(0,n*5)}
 function dailyMinutes(){const n=Number(db.settings?.dailyMinutes||20);return Math.min(90,Math.max(5,Number.isFinite(n)?n:20))}
 function durationSeconds(){return dailyMinutes()*60}
@@ -126,7 +152,17 @@ $('mode').onchange=e=>{mode=e.target.value;$('modeLabel').textContent=mode==='zh
 $('dailyMinutes').onchange=e=>{const n=Math.min(90,Math.max(5,Number(e.target.value)||20));db.settings={...(db.settings||{}),dailyMinutes:n};save();renderHome()};
 $('printGroups').oninput=renderPrintPreview;
 $('printGroups').onchange=e=>{const n=Math.min(30,Math.max(1,Number(e.target.value)||3));db.settings={...(db.settings||{}),printGroups:n};save();e.target.value=n;renderPrintPreview()};
-function renderHome(){const ready=due(),all=db.items.filter(isMode),pool=candidates(),maxGroups=Math.ceil(pool.length/5);$('dueCount').textContent=ready.length;$('startBtn').disabled=!!session||!all.length;$('printBtn').disabled=!all.length;$('startBtn').textContent=ready.length?'开始今日盲测':(all.length?'立即试练（暂无到期项）':'先添加错题');$('printBtn').textContent=ready.length?'🖨 打印今日复习':'🖨 打印试练内容';$('homeNote').textContent=ready.length?`今日有${ready.length}个到期复习项目。每组5个项目；一个项目可以包含多个空格。训练时长${dailyMinutes()}分钟，到时完成当前轮次后结束。`:(all.length?'今天暂无到期项目，可以先用已录入内容试练；试练结果会正常更新复习计划。':'当前模式还没有错题，请先添加内容。');$('dailyMinutes').value=dailyMinutes();$('printGroups').max=30;$('printGroups').value=db.settings?.printGroups||$('printGroups').value||3;renderPrintPreview();if(session)renderSession()}
+function renderHome(){
+ const ready=due(),all=db.items.filter(isMode),pool=candidates(),fresh=pool.filter(i=>Number(i.seen||0)===0).length;
+ $('dueCount').textContent=pool.length;
+ $('startBtn').disabled=!!session||!pool.length;
+ $('printBtn').disabled=!pool.length;
+ $('startBtn').textContent=pool.length?'开始今日盲测':(all.length?'暂无可练习内容':'先添加错题');
+ $('printBtn').textContent=pool.length?'🖨 打印今日默写':'🖨 暂无可打印内容';
+ $('homeNote').textContent=pool.length?`今日可练习${pool.length}项：到期复习${ready.length}项，新入库首次盲测${fresh}项。每组5个项目；训练时长${dailyMinutes()}分钟。已练习项目将根据首次盲测结果安排下次复习。`:(all.length?'今天没有到期复习项目，也没有尚未练习的新项目。已练习内容会按盲测结果在到期后再次出现。':'当前模式还没有错题，请先添加内容。');
+ $('dailyMinutes').value=dailyMinutes();$('printGroups').max=30;$('printGroups').value=db.settings?.printGroups||$('printGroups').value||3;
+ renderPrintPreview();if(session)renderSession()
+}
 function renderPrintPreview(){const pool=candidates(),maxGroups=Math.ceil(pool.length/5),requested=Math.max(1,Math.min(30,Number($('printGroups').value)||1)),n=Math.min(requested,maxGroups),selected=pool.slice(0,n*5);let html=`<b>本次默写预览</b><br>可安排：${pool.length}个复习项目（${maxGroups}组）；本次打印：${n}组、${selected.length}个项目。每组固定5个项目，一个项目即使含多个空格也只计1项。`;if(!selected.length)html+='<br>当前模式暂无可练习内容。';else{const groups=buildGroups(selected,n);html+='<br><br>'+groups.map((g,gi)=>`<div style="margin-top:9px;padding-top:7px;border-top:1px solid #ddd"><b>第${gi+1}组（${g.length}项）</b><br>${g.map((entry,j)=>`${j+1}. ${esc(entry.q.prompt).replace(/\n/g,'<br>')}`).join('<br>')}</div>`).join('')} $('printPreview').innerHTML=html}
 function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).length?(i.related||[]).join('、'):'按拼音默写'}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
 
@@ -189,14 +225,50 @@ function renderSession(){if(!session)return;const s=session,time=elapsed();let h
  $('session').innerHTML=h;$('session').classList.remove('hidden')}
 function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-confuse'){const rules=(i.rules||[]).map(r=>r.char+'：'+r.rule).join('；');return rules||'观察句子语境，比较混淆字的用法。'}if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
 window.beginGrade=()=>{session.phase='grade';renderSession()};window.mark=(n,v)=>{session.group[n].result=v;renderSession()};
-function updateLongTerm(q){const i=db.items.find(x=>x.id===q.id);if(!i)return;const ok=q.result===true;i.seen=(i.seen||0)+1;i.fail=(i.fail||0)+(ok?0:1);if(ok)i.level=Math.min(6,(i.level||0)+1);else i.level=(i.level||0)>=3?1:0;const gaps=[1,2,4,7,14,30,60];i.next=dateAt(gaps[i.level]);db.history.unshift({date:new Date().toISOString(),text:i.text,type:i.type,correct:ok,level:i.level});save()}
+function updateLongTerm(q){
+ const i=db.items.find(x=>x.id===q.id);if(!i)return;
+ const ok=q.result===true;i.seen=(i.seen||0)+1;i.fail=(i.fail||0)+(ok?0:1);
+ const gaps=[1,2,4,7,14,30,60];
+ if(ok){i.level=Math.min(6,(i.level||0)+1);i.next=dateAt(gaps[i.level]);}
+ else{i.level=0;i.next=dateAt(1);}
+ i.lastBlindResult=ok?'correct':'wrong';i.lastPracticed=dateAt();
+ db.history.unshift({date:new Date().toISOString(),text:i.text,type:i.type,correct:ok,level:i.level,next:i.next});save()
+}
 window.submitGrade=()=>{const s=session;if(s.group.some(q=>q.result===null)){alert('请先标记全部题目的正确或错误。');return}if(s.round===0)s.group.forEach(updateLongTerm);const wrong=s.group.filter(q=>!q.result);if(!wrong.length)s.phase='between';else if(s.round>=2){s.group=wrong;s.phase='between'}else{s.group=wrong.map(q=>({...q,result:null}));s.phase='study'}renderSession();renderHome()};
 window.retry=()=>{session.round++;session.group.forEach(q=>q.result=null);session.phase='write';renderSession()};window.finishGroup=()=>{session.phase='between';renderSession()};
 window.endSession=()=>{clearInterval(tick);if(session){const left=session.queue.length;alert(`今日训练结束，用时 ${fmt(elapsed())}。${left?'还有 '+left+' 个项目未开始，仍保留在复习库。':''}`)}session=null;$('session').classList.add('hidden');$('timer').textContent='00:00';renderHome()};
-function createPrintHtml(){const arr=selectedCandidates(),maxGroups=Math.ceil(arr.length/5),groups=buildGroups(arr,maxGroups);let html=`<div class="sheet"><h2>${mode==='zh'?'中文':'英文'}默写练习</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　计划：${groups.length}组 / ${groups.reduce((n,g)=>n+g.length,0)}项</p>`;groups.forEach((group,n)=>{html+=`<div class="print-group"><div class="print-group-title">第 ${n+1} 组（${group.length}项）</div>`;group.forEach((entry,j)=>{const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));html+=`<div class="print-q"><strong>${j+1}. ${lines.join('<br>')}</strong>${entry.item?.type==='en'?'<div class="print-line"></div>':''}</div>`});html+='<div class="print-foot">本组完成后再核对答案。</div></div>'});html+='</div>';return {html,groups}}
+function createPrintHtml(){
+ const arr=selectedCandidates(),maxGroups=Math.ceil(arr.length/5),groups=buildGroups(arr,maxGroups);
+ let html=`<div class="sheet"><h2>${mode==='zh'?'中文':'英文'}默写练习</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　计划：${groups.length}组 / ${groups.reduce((n,g)=>n+g.length,0)}项</p>`;
+ groups.forEach((group,n)=>{
+  html+=`<div class="print-group"><div class="print-group-title">第 ${n+1} 组（${group.length}项）</div>`;
+  if(mode==='en'){
+   html+='<table class="en-print-table"><thead><tr><th>中文提示</th><th>英文默写</th></tr></thead><tbody>';
+   group.forEach((entry,j)=>{html+=`<tr><td>${j+1}. ${esc(entry.item.translation||'（缺少中文提示）')}</td><td><span class="en-write-line"></span></td></tr>`});
+   html+='</tbody></table>';
+  }else{
+   group.forEach((entry,j)=>{
+    const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
+    html+=`<div class="print-q"><strong>${j+1}. ${lines.join('<br>')}</strong></div>`;
+   });
+  }
+  html+='<div class="print-foot">本组完成后再核对答案。</div></div>';
+ });
+ html+='</div>';return {html,groups}
+}
 function doPrint(){const {html,groups}=createPrintHtml();if(!groups.length){alert('当前模式没有可打印的复习项目。');return}$('printArea').innerHTML=html;window.print()}
 $('printBtn').onclick=doPrint;
-$('previewPrintBtn').onclick=()=>{const {html,groups}=createPrintHtml();if(!groups.length){alert('当前模式没有可预览的复习项目。');return}const w=window.open('','_blank');if(!w){alert('浏览器阻止了预览窗口，请允许弹出窗口后重试。');return}w.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>默写预览</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:12mm;font-size:10.5pt;line-height:1}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-group{border:1px solid #bbb;padding:3mm;margin-bottom:4mm;break-inside:avoid}.print-group-title{font-weight:bold;margin-bottom:2mm}.print-q{padding:2mm 0;border-bottom:1px solid #ddd;white-space:pre-line;line-height:1}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-meta,.print-foot{font-size:10.5pt;margin:2mm 0}</style></head><body>${html}<p>预览共${groups.length}组，${groups.reduce((n,g)=>n+g.length,0)}项。</p></body></html>`);w.document.close()};
+function openPrintPreview(){
+ const {html,groups}=createPrintHtml();
+ if(!groups.length){alert('当前模式没有可预览的复习项目。');return}
+ $('previewContent').innerHTML=html+`<p class="print-foot">预览共${groups.length}组，${groups.reduce((n,g)=>n+g.length,0)}项。</p>`;
+ $('previewScreen').classList.remove('hidden');$('previewScreen').setAttribute('aria-hidden','false');$('previewScreen').scrollTop=0;
+}
+function closePrintPreview(){$('previewScreen').classList.add('hidden');$('previewScreen').setAttribute('aria-hidden','true')}
+$('previewPrintBtn').onclick=openPrintPreview;
+$('previewBackBtn').onclick=closePrintPreview;
+$('previewDoPrintBtn').onclick=doPrint;
+
 function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-confuse'?'用户自定义混淆字组':'中文单字';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${extra}<div class="note">${kind} · L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
 // 批量内容导入：只新增/更新错题内容，不覆盖学习历史和复习进度。
 const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:1,items:[]};
@@ -208,7 +280,7 @@ const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:1,items:[
  {type:'en',text:'because',translation:'因为'},
  {type:'en',text:'look after',translation:'照顾'}
 ]};
-const AI_IMPORT_PROMPT=`记忆小助手 V1.6｜批量词库生成说明
+const AI_IMPORT_PROMPT=`记忆小助手 V1.7｜批量词库生成说明
 
 请只根据我提供的错题清单整理词库，不要自行增加孩子没有学过或没有写错的项目。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
 
