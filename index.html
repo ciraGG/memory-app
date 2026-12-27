@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.5</title>
+<title>记忆小助手 V1.6</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -21,7 +21,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.5 · 批量导入 · 拼音提示 · 分组打印 · 自定义时长</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.6 · 关联词语可选 · 拼音默写 · 紧凑打印</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
@@ -51,9 +51,9 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
   <label>学习类型</label><select id="addType"><option value="zh-char">中文单字（不会写）</option><option value="zh-confuse">中文混淆字组（容易写错）</option><option value="en">英文单词 / 短语（中译英）</option></select>
   <div id="charFields">
    <label>目标字（一次录入一个汉字）</label><input id="charText" maxlength="2" placeholder="例如：示">
-   <label>关联词语（每行一个，必须包含目标字）</label><textarea id="related" placeholder="示范&#10;表示&#10;提示"></textarea>
-   <label>对应拼音（每行一个，顺序与关联词语一致）</label><textarea id="relatedPinyin" placeholder="shì fàn&#10;biǎo shì&#10;tí shì"></textarea>
-   <p class="field-help">关联词语用于挖空目标字；对应拼音用于提示孩子根据读音默写。例如「shì fàn：___范」。每个词语的拼音单独占一行，必须与上方词语逐行对应。建议录入2～5组。</p>
+   <label>关联词语（选填；每行一个，必须包含目标字）</label><textarea id="related" placeholder="可留空；如填写：示范&#10;表示&#10;提示"></textarea>
+   <label>拼音提示（必填）</label><textarea id="relatedPinyin" placeholder="有关联词语：每行填写对应词语的完整拼音&#10;无关联词语：只填写目标字的拼音，例如 shì"></textarea>
+   <p class="field-help">关联词语可以留空。填写关联词语时，拼音需逐行对应每个词语，系统挖空目标字，例如「shì fàn：___范」。不填写关联词语时，只需填写目标字的拼音（例如 shì），练习时根据拼音直接默写这个汉字。</p>
    <div id="charPreview" class="preview note">填写目标字和关联词语后，这里显示出题预览。</div>
   </div>
   <div id="confFields" class="hidden">
@@ -128,7 +128,7 @@ $('printGroups').oninput=renderPrintPreview;
 $('printGroups').onchange=e=>{const n=Math.min(30,Math.max(1,Number(e.target.value)||3));db.settings={...(db.settings||{}),printGroups:n};save();e.target.value=n;renderPrintPreview()};
 function renderHome(){const ready=due(),all=db.items.filter(isMode),pool=candidates(),maxGroups=Math.ceil(pool.length/5);$('dueCount').textContent=ready.length;$('startBtn').disabled=!!session||!all.length;$('printBtn').disabled=!all.length;$('startBtn').textContent=ready.length?'开始今日盲测':(all.length?'立即试练（暂无到期项）':'先添加错题');$('printBtn').textContent=ready.length?'🖨 打印今日复习':'🖨 打印试练内容';$('homeNote').textContent=ready.length?`今日有${ready.length}个到期复习项目。每组5个项目；一个项目可以包含多个空格。训练时长${dailyMinutes()}分钟，到时完成当前轮次后结束。`:(all.length?'今天暂无到期项目，可以先用已录入内容试练；试练结果会正常更新复习计划。':'当前模式还没有错题，请先添加内容。');$('dailyMinutes').value=dailyMinutes();$('printGroups').max=30;$('printGroups').value=db.settings?.printGroups||$('printGroups').value||3;renderPrintPreview();if(session)renderSession()}
 function renderPrintPreview(){const pool=candidates(),maxGroups=Math.ceil(pool.length/5),requested=Math.max(1,Math.min(30,Number($('printGroups').value)||1)),n=Math.min(requested,maxGroups),selected=pool.slice(0,n*5);let html=`<b>本次默写预览</b><br>可安排：${pool.length}个复习项目（${maxGroups}组）；本次打印：${n}组、${selected.length}个项目。每组固定5个项目，一个项目即使含多个空格也只计1项。`;if(!selected.length)html+='<br>当前模式暂无可练习内容。';else{const groups=buildGroups(selected,n);html+='<br><br>'+groups.map((g,gi)=>`<div style="margin-top:9px;padding-top:7px;border-top:1px solid #ddd"><b>第${gi+1}组（${g.length}项）</b><br>${g.map((entry,j)=>`${j+1}. ${esc(entry.q.prompt).replace(/\n/g,'<br>')}`).join('<br>')}</div>`).join('')} $('printPreview').innerHTML=html}
-function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).join('、')}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
+function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).length?(i.related||[]).join('、'):'按拼音默写'}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
 
 function resetAddFields(){ $('charText').value='';$('related').value='';$('relatedPinyin').value='';$('confChars').value='';$('confRules').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('addMsg').textContent='';refreshPreviews() }
 function switchAddType(){const t=$('addType').value;$('charFields').classList.toggle('hidden',t!=='zh-char');$('confFields').classList.toggle('hidden',t!=='zh-confuse');$('enFields').classList.toggle('hidden',t!=='en');$('addMsg').textContent='';refreshPreviews()}
@@ -136,21 +136,22 @@ $('addType').onchange=switchAddType;
 function parseRuleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {char:(p[0]||'').trim(),rule:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.char&&x.rule)}
 function parseExampleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {prompt:(p[0]||'').trim().replace(/_{2,}/g,'___'),answer:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.prompt&&x.answer)}
 function refreshPreviews(){
- const c=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);$('charPreview').innerHTML=c&&words.length?'<b>出题预览（拼音提示＋挖空）：</b><br>'+words.filter(w=>w.includes(c)).map(w=>{const n=words.indexOf(w);return esc(pinyins[n]||'（待补拼音）')+'：'+esc(w.replace(c,'___'))}).join('<br>'):'填写目标字、关联词语及逐行对应的拼音后，这里显示预览。';
+ const c=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);if(c&&words.length){const valid=words.filter(w=>w.includes(c));$('charPreview').innerHTML='<b>出题预览（拼音提示＋挖空）：</b><br>'+valid.map(w=>{const n=words.indexOf(w);return esc(pinyins[n]||'（待补拼音）')+'：'+esc(w.replace(c,'___'))}).join('　　')}else if(c&&!words.length){$('charPreview').innerHTML='<b>出题预览（根据拼音默写单字）：</b><br>'+esc(pinyins[0]||'（请填写目标字拼音）')+'：___'}else{$('charPreview').textContent='先填写一个目标汉字；关联词语可以留空。填写拼音后可预览出题方式。'}
  const chars=parseChars($('confChars').value),rules=parseRuleLines($('confRules').value),examples=parseExampleLines($('confExamples').value);let preview='';if(chars.length&&examples.length){preview='<b>自动组题预览：</b><br>'+examples.slice(0,5).map(x=>esc(x.prompt)+' <span class="tag">答案：'+esc(x.answer)+'</span>').join('<br>')+'<br><br><b>规则：</b><br>'+rules.map(x=>esc(x.char)+'：'+esc(x.rule)).join('<br>')}else preview='填写混淆字、每个字的用法规则和练习句子后，这里显示预览。';$('confPreview').innerHTML=preview;
  const ea=splitLines($('enAnswers').value),eh=splitLines($('enHints').value);$('enPreview').innerHTML=ea.length&&eh.length?'<b>练习预览（只显示中文提示）：</b><br>'+ea.slice(0,Math.min(ea.length,eh.length,5)).map((a,i)=>esc(eh[i])+' <span class="tag">正确答案：'+esc(a)+'</span>').join('<br>'):'填写英文正确答案和逐行对应的中文提示。';
 }
 ['charText','related','relatedPinyin','confChars','confRules','confExamples','enAnswers','enHints'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
 function itemKey(type,text){const value=String(text).trim();return type==='zh-confuse'?type+':'+parseChars(value).slice().sort().join(''):type+':'+value.toLocaleLowerCase()}
-function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char'){const merged=[...(old.related||[])];const mp=[...(old.relatedPinyin||[])];(data.related||[]).forEach((w,n)=>{const at=merged.indexOf(w);if(at<0){merged.push(w);mp.push((data.relatedPinyin||[])[n]||'')}else if((data.relatedPinyin||[])[n])mp[at]=(data.relatedPinyin||[])[n]});old.related=merged;old.relatedPinyin=mp;}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
+function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char'){if(!(data.related||[]).length){old.related=[];old.relatedPinyin=[];old.charPinyin=data.charPinyin||'';}else{const merged=[...(old.related||[])];const mp=[...(old.relatedPinyin||[])];(data.related||[]).forEach((w,n)=>{const at=merged.indexOf(w);if(at<0){merged.push(w);mp.push((data.relatedPinyin||[])[n]||'')}else if((data.relatedPinyin||[])[n])mp[at]=(data.relatedPinyin||[])[n]});old.related=merged;old.relatedPinyin=mp;old.charPinyin='';}}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
 $('saveAdd').onclick=()=>{
  const type=$('addType').value;let count=0,updated=0;
  if(type==='zh-char'){
   const ch=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);
   if(Array.from(ch).length!==1){$('addMsg').textContent='请一次录入一个汉字，例如：示。';return}
-  if(!words.length||words.some(w=>!w.includes(ch))){$('addMsg').textContent=`每个关联词语都必须包含目标字「${ch}」。`;return}
-  if(pinyins.length!==words.length||pinyins.some(x=>!x)){ $('addMsg').textContent=`关联词语有${words.length}行，拼音有${pinyins.length}行。请逐行填写对应拼音，数量必须一致。`;return }
-  const result=addItem({type,text:ch,related:words,relatedPinyin:pinyins});result==='updated'?updated++:count++;
+  if(words.some(w=>!w.includes(ch))){$('addMsg').textContent=`每个关联词语都必须包含目标字「${ch}」。`;return}
+  if(words.length&&(pinyins.length!==words.length||pinyins.some(x=>!x))){$('addMsg').textContent=`关联词语有${words.length}行，拼音有${pinyins.length}行。请逐行填写对应拼音，数量必须一致。`;return}
+  if(!words.length&&(pinyins.length!==1||!pinyins[0])){$('addMsg').textContent='未填写关联词语时，请只填写一行目标字的拼音，例如：shì。';return}
+  const result=addItem({type,text:ch,related:words,relatedPinyin:words.length?pinyins:[],charPinyin:words.length?'':pinyins[0]});result==='updated'?updated++:count++;
  }else if(type==='zh-confuse'){
   const chars=parseChars($('confChars').value),rules=parseRuleLines($('confRules').value),examples=parseExampleLines($('confExamples').value);
   if(chars.length<2||chars.length>5||new Set(chars).size!==chars.length){$('addMsg').textContent='请输入2～5个不同的混淆字，例如：的/得/地。';return}
@@ -171,7 +172,7 @@ function chooseCharWords(i){const words=(i.related||[]).filter(w=>w.includes(i.t
 function chooseConfExamples(i){const chars=parseChars(i.text),all=i.examples||[];return chars.map((c,idx)=>{const list=all.filter(x=>x.answer===c);if(!list.length)return null;return list[((i.seen||0)+idx)%list.length]}).filter(Boolean)}
 function makeQuestion(i){let prompt='',answer='';
  if(i.type==='en'){prompt='中文提示：'+(i.translation||'（缺少中文提示，请到错题库修正）')+'\n请默写对应英文。';answer=i.text}
- else if(i.type==='zh-char'){const words=chooseCharWords(i);prompt=words.length?'请根据拼音提示写出词语中缺少的汉字：\n'+words.map((x,n)=>`${n+1}. ${x.pinyin||'（待补拼音）'}：${x.word.replace(i.text,'___')}`).join('\n'):'请先为该目标字补充关联词语和拼音。';answer=words.length?words.map((x,n)=>`${n+1}. ${i.text}`).join('\n'):i.text}
+ else if(i.type==='zh-char'){const words=chooseCharWords(i);if(words.length){prompt='请根据拼音提示写出词语中缺少的汉字：\n'+words.map(x=>`${x.pinyin||'（待补拼音）'}：${x.word.replace(i.text,'___')}`).join('　　');answer=words.map(()=>i.text).join('　　')}else{const py=i.charPinyin||(i.relatedPinyin||[])[0]||'（待补拼音）';prompt='请根据拼音写出汉字：\n'+py;answer=i.text}}
  else {const ex=chooseConfExamples(i);prompt=ex.length?'请根据语境填写正确的字：\n'+ex.map((x,n)=>`${n+1}. ${x.prompt}`).join('\n'):'请先为该混淆字组补充例句。';answer=ex.map((x,n)=>`${n+1}. ${x.answer}`).join('\n')}
  return {id:i.id,prompt,answer,result:null};
 }
@@ -196,17 +197,70 @@ function createPrintHtml(){const arr=selectedCandidates(),maxGroups=Math.ceil(ar
 function doPrint(){const {html,groups}=createPrintHtml();if(!groups.length){alert('当前模式没有可打印的复习项目。');return}$('printArea').innerHTML=html;window.print()}
 $('printBtn').onclick=doPrint;
 $('previewPrintBtn').onclick=()=>{const {html,groups}=createPrintHtml();if(!groups.length){alert('当前模式没有可预览的复习项目。');return}const w=window.open('','_blank');if(!w){alert('浏览器阻止了预览窗口，请允许弹出窗口后重试。');return}w.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>默写预览</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:12mm;font-size:10.5pt;line-height:1}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-group{border:1px solid #bbb;padding:3mm;margin-bottom:4mm;break-inside:avoid}.print-group-title{font-weight:bold;margin-bottom:2mm}.print-q{padding:2mm 0;border-bottom:1px solid #ddd;white-space:pre-line;line-height:1}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-meta,.print-foot{font-size:10.5pt;margin:2mm 0}</style></head><body>${html}<p>预览共${groups.length}组，${groups.reduce((n,g)=>n+g.length,0)}项。</p></body></html>`);w.document.close()};
-function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-confuse'?'用户自定义混淆字组':'中文单字';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；')}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${extra}<div class="note">${kind} · L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
+function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-confuse'?'用户自定义混淆字组':'中文单字';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${extra}<div class="note">${kind} · L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
 // 批量内容导入：只新增/更新错题内容，不覆盖学习历史和复习进度。
 const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:1,items:[]};
 const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:1,items:[
  {type:'zh-char',text:'示',related:['示范','表示','提示'],pinyin:['shì fàn','biǎo shì','tí shì']},
+ {type:'zh-char',text:'释',related:[],pinyin:'shì'},
  {type:'zh-confuse',text:'的/得/地',rules:[{char:'的',rule:'用于修饰名词，表示性质或所属。'},{char:'得',rule:'放在动词或形容词后，引出程度或结果补充。'},{char:'地',rule:'放在修饰语后面，修饰后面的动作。'}],examples:[{prompt:'他吃___很开心',answer:'得'},{prompt:'跑___很快',answer:'得'},{prompt:'美丽___花朵',answer:'的'},{prompt:'蓝色___天空',answer:'的'},{prompt:'认真___学习',answer:'地'},{prompt:'慢慢___走过来',answer:'地'}]},
  {type:'en',text:'cliff',translation:'悬崖'},
  {type:'en',text:'because',translation:'因为'},
  {type:'en',text:'look after',translation:'照顾'}
 ]};
-const AI_IMPORT_PROMPT="\u8bb0\u5fc6\u5c0f\u52a9\u624b V1.5\uff5c\u6279\u91cf\u8bcd\u5e93\u751f\u6210\u8bf4\u660e\n\n\u8bf7\u628a\u672c\u8bf4\u660e\u548c\u5b69\u5b50\u7684\u9519\u9898\u6e05\u5355\u4e00\u8d77\u63d0\u4f9b\u7ed9AI\u3002\u8bf7AI\u53ea\u6574\u7406\u4f60\u63d0\u4f9b\u7684\u5185\u5bb9\uff0c\u4e0d\u8981\u81ea\u884c\u6269\u5c55\u5b69\u5b50\u6ca1\u6709\u5b66\u8fc7\u6216\u6ca1\u6709\u5199\u9519\u7684\u9879\u76ee\u3002\n\n\u3010\u8f93\u51fa\u8981\u6c42\u3011\n1. \u53ea\u8f93\u51fa\u4e00\u4e2a\u5b8c\u6574\u3001\u53ef\u89e3\u6790\u7684JSON\u5bf9\u8c61\uff1b\u4e0d\u8981Markdown\u4ee3\u7801\u56f4\u680f\u3001\u6807\u9898\u3001\u89e3\u91ca\u3001\u6ce8\u91ca\u6216\u5c3e\u9017\u53f7\u3002\n2. \u9876\u5c42\u7ed3\u6784\u5fc5\u987b\u662f\uff1a\n{\n  \"format\": \"memory-helper-bulk-import\",\n  \"version\": 1,\n  \"items\": []\n}\n3. items\u4e2d\u7684\u6bcf\u4e00\u9879\u53ea\u80fd\u4f7f\u7528\u4e0b\u5217\u4e09\u79cd\u7c7b\u578b\u4e4b\u4e00\uff0c\u5b57\u6bb5\u540d\u79f0\u5fc5\u987b\u5b8c\u5168\u4e00\u81f4\u3002\n\n\u3010\u7c7b\u578b\u4e00\uff1a\u4e2d\u6587\u5355\u5b57\u4e0d\u4f1a\u5199\u3011\n\u5b57\u6bb5\uff1a\n- type\uff1a\u56fa\u5b9a\u4e3a \"zh-char\"\n- text\uff1a\u4e00\u4e2a\u76ee\u6807\u6c49\u5b57\n- related\uff1a\u5b57\u7b26\u4e32\u6570\u7ec4\uff0c\u6bcf\u4e2a\u8bcd\u8bed\u90fd\u5fc5\u987b\u5305\u542b\u76ee\u6807\u5b57\uff0c\u4e14\u76ee\u6807\u5b57\u5728\u6bcf\u4e2a\u8bcd\u8bed\u4e2d\u53ea\u51fa\u73b0\u4e00\u6b21\n- pinyin\uff1a\u5b57\u7b26\u4e32\u6570\u7ec4\uff0c\u987a\u5e8f\u3001\u6570\u91cf\u5fc5\u987b\u4e0erelated\u5b8c\u5168\u4e00\u81f4\uff1b\u586b\u5199\u6574\u4e2a\u8bcd\u8bed\u7684\u6807\u51c6\u6c49\u8bed\u62fc\u97f3\uff0c\u4f7f\u7528\u6b63\u786e\u58f0\u8c03\u7b26\u53f7\uff0c\u8bcd\u8bed\u4e4b\u95f4\u7528\u4e00\u4e2a\u7a7a\u683c\u5206\u9694\n\n\u793a\u4f8b\uff1a\n{\n  \"type\": \"zh-char\",\n  \"text\": \"\u793a\",\n  \"related\": [\"\u793a\u8303\", \"\u8868\u793a\", \"\u63d0\u793a\"],\n  \"pinyin\": [\"sh\u00ec f\u00e0n\", \"bi\u01ceo sh\u00ec\", \"t\u00ed sh\u00ec\"]\n}\n\n\u51fa\u9898\u65f6\u7a0b\u5e8f\u4f1a\u663e\u793a\u62fc\u97f3\uff0c\u5e76\u628a\u5173\u8054\u8bcd\u8bed\u4e2d\u7684\u76ee\u6807\u5b57\u6316\u7a7a\u3002\u4f8b\u5982\uff1ash\u00ec f\u00e0n\uff1a___\u8303\u3002\u4e0d\u8981\u628a\u76ee\u6807\u5b57\u76f4\u63a5\u4f5c\u4e3a\u9898\u76ee\u63d0\u793a\u3002\n\n\u3010\u7c7b\u578b\u4e8c\uff1a\u4e2d\u6587\u6613\u6df7\u6dc6\u5b57\u3011\n\u5b57\u6bb5\uff1a\n- type\uff1a\u56fa\u5b9a\u4e3a \"zh-confuse\"\n- text\uff1a\u7528\u6237\u660e\u786e\u63d0\u4f9b\u76842\u81f35\u4e2a\u6df7\u6dc6\u6c49\u5b57\uff0c\u7528\u659c\u6760\u5206\u9694\u3002\u4e0d\u5f97\u81ea\u884c\u6dfb\u52a0\u5176\u4ed6\u5b57\n- rules\uff1a\u6570\u7ec4\uff1b\u6bcf\u4e2a\u6df7\u6dc6\u5b57\u6070\u597d\u6709\u4e00\u6761\u89c4\u5219\uff0c\u5b57\u6bb5\u4e3achar\u548crule\n- examples\uff1a\u6570\u7ec4\uff1b\u6bcf\u6761\u5305\u542bprompt\u548canswer\n  - prompt\uff1a\u81ea\u7136\u3001\u5b8c\u6574\u3001\u7b26\u5408\u771f\u5b9e\u8bed\u8a00\u4e60\u60ef\u7684\u53e5\u5b50\uff0c\u53ea\u80fd\u51fa\u73b0\u4e00\u4e2a\u8fde\u7eed\u7684\u7a7a\u4f4d\u6807\u8bb0 \"___\"\n  - answer\uff1a\u5fc5\u987b\u662ftext\u4e2d\u67d0\u4e00\u4e2a\u5b57\n  - \u6bcf\u4e2a\u6df7\u6dc6\u5b57\u81f3\u5c11\u6709\u4e24\u6761\u4f8b\u53e5\uff08\u5982\u7528\u6237\u8d44\u6599\u8db3\u591f\uff09\uff0c\u4e14\u6bcf\u6761\u4f8b\u53e5\u7b54\u6848\u552f\u4e00\n\n\u793a\u4f8b\uff1a\n{\n  \"type\": \"zh-confuse\",\n  \"text\": \"\u7684/\u5f97/\u5730\",\n  \"rules\": [\n    {\"char\": \"\u7684\", \"rule\": \"\u7528\u4e8e\u4fee\u9970\u540d\u8bcd\u6216\u8868\u793a\u6240\u5c5e\u5173\u7cfb\"},\n    {\"char\": \"\u5f97\", \"rule\": \"\u7528\u4e8e\u52a8\u8bcd\u6216\u5f62\u5bb9\u8bcd\u540e\uff0c\u5f15\u51fa\u7a0b\u5ea6\u6216\u7ed3\u679c\u8865\u5145\"},\n    {\"char\": \"\u5730\", \"rule\": \"\u7528\u4e8e\u4fee\u9970\u540e\u9762\u7684\u52a8\u4f5c\"}\n  ],\n  \"examples\": [\n    {\"prompt\": \"\u4ed6\u5403___\u5f88\u5f00\u5fc3\", \"answer\": \"\u5f97\"},\n    {\"prompt\": \"\u7f8e\u4e3d___\u82b1\u6735\", \"answer\": \"\u7684\"},\n    {\"prompt\": \"\u8ba4\u771f___\u5b66\u4e60\", \"answer\": \"\u5730\"},\n    {\"prompt\": \"\u8dd1___\u5f88\u5feb\", \"answer\": \"\u5f97\"},\n    {\"prompt\": \"\u84dd\u8272___\u5929\u7a7a\", \"answer\": \"\u7684\"},\n    {\"prompt\": \"\u6162\u6162___\u8d70\u8fc7\u6765\", \"answer\": \"\u5730\"}\n  ]\n}\n\n\u91cd\u8981\uff1a\u4e0d\u8981\u53ea\u6839\u636e\u5b57\u9762\u642d\u914d\u9020\u53e5\u3002\u9010\u53e5\u68c0\u67e5\u53e5\u6cd5\u3001\u8bed\u4e49\u548c\u7b54\u6848\u552f\u4e00\u6027\uff1b\u5982\u679c\u4e00\u53e5\u8bdd\u6709\u4e24\u4e2a\u5b57\u90fd\u8bf4\u5f97\u901a\uff0c\u5fc5\u987b\u6539\u5199\u6216\u5220\u9664\u3002\u7a0b\u5e8f\u4e0d\u4f1a\u8c03\u7528AI\uff0c\u4e5f\u4e0d\u4f1a\u81ea\u884c\u63a8\u65ad\u89c4\u5219\uff0c\u53ea\u4f1a\u6309\u4f60\u63d0\u4f9b\u5e76\u7ecf\u5bb6\u957f\u6838\u5bf9\u7684rules\u548cexamples\u51fa\u9898\u3002\n\n\u3010\u7c7b\u578b\u4e09\uff1a\u82f1\u8bed\u5355\u8bcd\u6216\u77ed\u8bed\u3011\n\u5b57\u6bb5\uff1a\n- type\uff1a\u56fa\u5b9a\u4e3a \"en\"\n- text\uff1a\u82f1\u6587\u6b63\u786e\u7b54\u6848\uff08\u5355\u8bcd\u6216\u77ed\u8bed\uff09\n- translation\uff1a\u51c6\u786e\u3001\u7b80\u660e\u7684\u4e2d\u6587\u63d0\u793a\n\n\u793a\u4f8b\uff1a\n{\n  \"type\": \"en\",\n  \"text\": \"cliff\",\n  \"translation\": \"\u60ac\u5d16\"\n}\n\n\u7ec3\u4e60\u65b9\u5411\u56fa\u5b9a\u4e3a\u201c\u770b\u5230\u4e2d\u6587\uff0c\u9ed8\u5199\u82f1\u6587\u201d\u3002text\u6c38\u8fdc\u662f\u82f1\u6587\u7b54\u6848\uff0ctranslation\u6c38\u8fdc\u662f\u4e2d\u6587\u63d0\u793a\uff0c\u4e0d\u5f97\u98a0\u5012\u3002\n\n\u3010\u53bb\u91cd\u548c\u66f4\u65b0\u89c4\u5219\u3011\n- \u540c\u4e00type\u548c\u540c\u4e00text\u53ea\u8f93\u51fa\u4e00\u6b21\u3002\n- \u4e0d\u8981\u628a\u4e2d\u6587\u91ca\u4e49\u653e\u5165\u82f1\u6587text\u5b57\u6bb5\u3002\n- \u4e0d\u8981\u628a\u82f1\u6587\u5355\u8bcd\u653e\u5165translation\u5b57\u6bb5\u3002\n- \u4e0d\u8981\u8f93\u51fa\u7a0b\u5e8f\u4e0d\u652f\u6301\u7684\u5b57\u6bb5\u3002\n- \u4e0d\u8981\u751f\u6210\u7a7a\u9879\u76ee\u6216\u53ea\u6709\u90e8\u5206\u5b57\u6bb5\u7684\u9879\u76ee\u3002\n- \u5982\u679c\u65e0\u6cd5\u786e\u8ba4\u62fc\u97f3\u3001\u8bcd\u4e49\u3001\u6df7\u6dc6\u89c4\u5219\u6216\u4f8b\u53e5\uff0c\u4e0d\u8981\u731c\u6d4b\uff1b\u5c06\u8be5\u9879\u76ee\u6392\u9664\uff0c\u5e76\u5728JSON\u4e4b\u5916\u4e0d\u8981\u8f93\u51fa\u4efb\u4f55\u89e3\u91ca\uff08\u672c\u4efb\u52a1\u53ea\u5141\u8bb8\u8f93\u51faJSON\uff09\u3002\n\n\u3010\u8f93\u51fa\u524d\u5fc5\u987b\u5b8c\u6210\u7684\u81ea\u68c0\u6e05\u5355\u3011\n\u25a1 JSON\u53ef\u88ab\u6807\u51c6JSON\u89e3\u6790\u5668\u76f4\u63a5\u89e3\u6790\u3002\n\u25a1 format\u4e25\u683c\u7b49\u4e8ememory-helper-bulk-import\uff0cversion\u4e3a\u6570\u5b571\uff0citems\u4e3a\u6570\u7ec4\u3002\n\u25a1 \u6bcf\u4e2a\u9879\u76ee\u7684type\u3001text\u548c\u5fc5\u9700\u5b57\u6bb5\u9f50\u5168\u3002\n\u25a1 zh-char\uff1atext\u6070\u597d\u4e00\u4e2a\u6c49\u5b57\uff1brelated\u975e\u7a7a\uff1b\u6bcf\u4e2a\u8bcd\u8bed\u5305\u542b\u76ee\u6807\u5b57\u4e14\u53ea\u5305\u542b\u4e00\u6b21\uff1bpinyin\u6570\u91cf\u4e0erelated\u76f8\u540c\u3001\u9010\u884c\u5bf9\u5e94\u3001\u6ca1\u6709\u7a7a\u503c\uff0c\u58f0\u8c03\u548c\u591a\u97f3\u5b57\u8bfb\u97f3\u7b26\u5408\u8be5\u8bcd\u8bed\u8bed\u5883\u3002\n\u25a1 zh-confuse\uff1a\u53ea\u5305\u542b\u7528\u6237\u7ed9\u51fa\u7684\u6df7\u6dc6\u5b57\uff1b\u6bcf\u4e2a\u5b57\u90fd\u6709\u4e14\u53ea\u6709\u4e00\u6761\u89c4\u5219\uff1b\u6bcf\u6761\u4f8b\u53e5\u6070\u597d\u6709\u4e00\u4e2a___\uff1b\u7b54\u6848\u5c5e\u4e8e\u6df7\u6dc6\u5b57\u7ec4\uff1b\u6bcf\u4e2a\u5b57\u81f3\u5c11\u6709\u4e24\u6761\u4f8b\u53e5\uff08\u8d44\u6599\u4e0d\u8db3\u65f6\u4e0d\u8981\u7f16\u9020\uff09\uff1b\u53e5\u5b50\u81ea\u7136\u4e14\u7b54\u6848\u552f\u4e00\u3002\n\u25a1 en\uff1atext\u4e3a\u82f1\u6587\u7b54\u6848\uff0ctranslation\u4e3a\u4e2d\u6587\u63d0\u793a\uff1b\u65b9\u5411\u6ca1\u6709\u98a0\u5012\u3002\n\u25a1 items\u5185\u90e8\u6ca1\u6709\u91cd\u590d\u9879\u76ee\u3002\n\u25a1 \u4e0d\u542bMarkdown\u4ee3\u7801\u56f4\u680f\u3001\u6ce8\u91ca\u3001\u5c3e\u9017\u53f7\u6216JSON\u4ee5\u5916\u7684\u6587\u5b57\u3002\n\n\u6700\u7ec8\u53ea\u8f93\u51faJSON\uff0c\u4e0d\u8981\u8f93\u51fa\u81ea\u68c0\u6e05\u5355\u6216\u8bf4\u660e\u3002\n";
+const AI_IMPORT_PROMPT=`记忆小助手 V1.6｜批量词库生成说明
+
+请只根据我提供的错题清单整理词库，不要自行增加孩子没有学过或没有写错的项目。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
+
+顶层结构：
+{
+  "format": "memory-helper-bulk-import",
+  "version": 1,
+  "items": []
+}
+
+支持三种项目：
+
+1）中文单字（type固定为"zh-char"）
+- text：一个汉字。
+- related：可选数组。填写时，每个词语必须包含目标字，且目标字在词语中只出现一次。
+- pinyin：
+  - related有内容时，pinyin必须是数组，与related逐行对应，填写每个完整词语的标准拼音；
+  - related为空或省略时，pinyin必须是一个字符串，只填写目标汉字在本次学习语境中的读音。
+- 不得为了满足字段要求而编造关联词语。
+
+有关联词语的示例：
+{"type":"zh-char","text":"示","related":["示范","表示","提示"],"pinyin":["shì fàn","biǎo shì","tí shì"]}
+
+没有关联词语、只按拼音默写的示例：
+{"type":"zh-char","text":"释","related":[],"pinyin":"shì"}
+
+2）中文混淆字组（type固定为"zh-confuse"）
+- text：用户提供的2至5个混淆汉字，用斜杠分隔，不得擅自增删。
+- rules：数组，每个混淆字恰好一条规则，字段为char和rule。
+- examples：数组，每条包含prompt和answer。prompt必须且只能包含一个连续的"___"，answer必须是text中的一个字。
+- 句子必须自然、语义清楚、答案唯一；不得为了凑数量编造不确定例句。
+
+示例：
+{"type":"zh-confuse","text":"的/得/地","rules":[{"char":"的","rule":"用于修饰名词"},{"char":"得","rule":"用于补充程度或结果"},{"char":"地","rule":"用于修饰后面的动作"}],"examples":[{"prompt":"跑___很快","answer":"得"},{"prompt":"美丽___花朵","answer":"的"},{"prompt":"认真___学习","answer":"地"}]}
+
+3）英文单词或短语（type固定为"en"）
+- text：英文正确答案。
+- translation：中文提示。
+- 练习方向固定为看中文、默写英文，两个字段不得颠倒。
+示例：{"type":"en","text":"cliff","translation":"悬崖"}
+
+导入规则：同一type和同一text视为同一项目；重复项目只保留一项。不要输出程序不支持的字段。不要把学习等级、复习日期等运行数据写入items。
+
+输出前自检：
+□ JSON可直接被标准JSON解析器解析；顶层format、version、items正确。
+□ 每个项目type和必需字段齐全，没有重复项目。
+□ zh-char：text恰好一个汉字；related可为空；有related时每个词语包含目标字且pinyin数组逐行对应；无related时pinyin是非空字符串，代表目标字读音。
+□ zh-confuse：rules覆盖且只覆盖text中的每个字；每条prompt恰好一个___；answer属于混淆字组；句子自然且答案唯一。
+□ en：text是英文答案，translation是中文提示。
+□ 不含注释、尾逗号、Markdown围栏或JSON以外的内容。
+
+最终只输出JSON对象。`;
 function downloadText(name,text,mime='application/json'){const blob=new Blob([text],{type:mime+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 $('templateBtn').onclick=()=>downloadText('记忆小助手_批量导入空白模板.json',JSON.stringify(BULK_TEMPLATE,null,2));
 $('exampleBtn').onclick=()=>downloadText('记忆小助手_批量导入填写示例.json',JSON.stringify(BULK_EXAMPLE,null,2));
@@ -218,12 +272,17 @@ function normalizeBulkEntry(raw,index){
  if(!text)throw Error(`第${row}项：text不能为空`);
  if(type==='zh-char'){
   if(Array.from(text).length!==1)throw Error(`第${row}项：zh-char的text必须是一个汉字`);
-  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x).trim()):[];
-  const pinyin=Array.isArray(raw.pinyin)?raw.pinyin.map(x=>String(x).trim()):[];
-  if(!related.length||related.some(w=>!w||!w.includes(text)))throw Error(`第${row}项：related必须是非空数组，且每个词语都包含目标字“${text}”`);
-  if(pinyin.length!==related.length||pinyin.some(x=>!x))throw Error(`第${row}项：pinyin必须与related逐行对应，数量相同且不能为空`);
+  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x).trim()).filter(Boolean):[];
+  if(related.some(w=>!w.includes(text)))throw Error(`第${row}项：每个related词语都必须包含目标字“${text}”`);
   if(new Set(related).size!==related.length)throw Error(`第${row}项：related中存在重复词语`);
-  return {type,text,related,relatedPinyin:pinyin};
+  if(related.length){
+   const pinyin=Array.isArray(raw.pinyin)?raw.pinyin.map(x=>String(x).trim()):Array.isArray(raw.relatedPinyin)?raw.relatedPinyin.map(x=>String(x).trim()):[];
+   if(pinyin.length!==related.length||pinyin.some(x=>!x))throw Error(`第${row}项：填写related时，pinyin必须是数组，且与related逐行对应、数量相同`);
+   return {type,text,related,relatedPinyin:pinyin,charPinyin:''};
+  }
+  let charPinyin=typeof raw.pinyin==='string'?raw.pinyin.trim():(typeof raw.charPinyin==='string'?raw.charPinyin.trim():(Array.isArray(raw.pinyin)&&raw.pinyin.length===1?String(raw.pinyin[0]).trim():''));
+  if(!charPinyin)throw Error(`第${row}项：related为空时，必须用pinyin字符串填写目标字读音，例如“shì”`);
+  return {type,text,related:[],relatedPinyin:[],charPinyin};
  }
  if(type==='zh-confuse'){
   const chars=parseChars(text);
@@ -261,7 +320,7 @@ $('applyBulkBtn').onclick=()=>{
  if(!pendingBulk||!pendingBulk.items.length)return;
  if(!confirm(`确认导入吗？\n新增：${pendingBulk.added}项\n更新：${pendingBulk.updated}项\n原有学习记录和复习进度会保留。`))return;
  let added=0,updated=0;
- for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char'){old.related=data.related;old.relatedPinyin=data.relatedPinyin;}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
+ for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char'){old.related=data.related;old.relatedPinyin=data.relatedPinyin;old.charPinyin=data.charPinyin||'';}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
  save();pendingBulk=null;$('bulkFile').value='';$('bulkPreview').textContent=`✓ 导入完成：新增${added}项，更新${updated}项。原有复习进度和学习历史已保留。`;$('applyBulkBtn').disabled=true;renderLibrary();renderHome();
 };
 $('filter').onchange=renderLibrary;window.removeItem=id=>{if(!confirm('确定删除此项目？'))return;db.items=db.items.filter(i=>i.id!==id);save();renderLibrary();renderHome()};
