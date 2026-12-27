@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.9</title>
+<title>记忆小助手 V1.11</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -34,7 +34,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.9 · 英式英语朗读 · 音节拆分 · 音标辅助</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.11 · 错题库密码保护 · 混淆字拼音提示 · 英式英语朗读</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
@@ -61,7 +61,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 <section id="add" class="hidden">
  <div class="card">
   <h2>快速添加错题</h2>
-  <label>学习类型</label><select id="addType"><option value="zh-word">中文词语（拼音＋解释默写）</option><option value="zh-confuse">中文混淆字（词语/句子填空）</option><option value="en">英文单词 / 短语（中译英）</option><option value="zh-char">中文单字（旧式拼音默写）</option></select>
+  <label>学习类型</label><select id="addType"><option value="zh-word">中文词语（拼音＋解释默写）</option><option value="zh-confuse">中文易混淆字（拼音＋语境填空）</option><option value="en">英文单词 / 短语（中译英）</option></select>
   <div id="wordFields" class="hidden">
    <label>目标词语（正确答案）</label><input id="wordText" placeholder="例如：悬崖">
    <label>拼音提示</label><input id="wordPinyin" placeholder="例如：xuán yá">
@@ -69,23 +69,13 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
    <p class="field-help">练习时只显示拼音和解释，孩子需要写出完整词语。批改时以“目标词语”为标准答案。</p>
    <div id="wordPreview" class="preview note">填写词语、拼音和解释后，这里显示出题预览。</div>
   </div>
-  <div id="charFields">
-   <label>目标字（一次录入一个汉字）</label><input id="charText" maxlength="2" placeholder="例如：示">
-   <label>关联词语（选填；每行一个，必须包含目标字）</label><textarea id="related" placeholder="可留空；如填写：示范&#10;表示&#10;提示"></textarea>
-   <label>拼音提示（必填）</label><textarea id="relatedPinyin" placeholder="有关联词语：每行填写对应词语的完整拼音&#10;无关联词语：只填写目标字的拼音，例如 shì"></textarea>
-   <p class="field-help">关联词语可以留空。填写关联词语时，拼音需逐行对应每个词语，系统挖空目标字，例如「shì fàn：___范」。不填写关联词语时，只需填写目标字的拼音（例如 shì），练习时根据拼音直接默写这个汉字。</p>
-   <div id="charPreview" class="preview note">填写目标字和关联词语后，这里显示出题预览。</div>
-  </div>
   <div id="confFields" class="hidden">
-   <label>混淆字组（由家长自行维护）</label><input id="confChars" placeholder="例如：的/得/地">
-   <p class="field-help">只录入孩子实际容易混淆的字，不提供固定内置字组。建议2～4个字。</p>
-   <label>各字的区别规则（每行一项：字|用法说明）</label><textarea id="confRules" placeholder="的|放在名词前，表示修饰或所属&#10;得|放在动词或形容词后，补充程度或结果&#10;地|放在修饰语后面，修饰动作"></textarea>
-   <p class="field-help">规则用于帮助家长和孩子理解差异，并在纠错时显示。纯程序不会自行推断任意汉字的语义规则；请由家长填写确认。</p>
-   <label>练习句子（每行：句子|正确字；用 ___ 标记空格）</label><textarea id="confExamples" placeholder="吃___开心|得&#10;美丽___花朵|的&#10;努力___学习|地"></textarea>
-   <p class="field-help">程序根据你录入的规则和例句自动建立题组、挖空并轮换出题。每个混淆字至少需要一条例句，建议每个字准备2～3句。答案必须是本组中的一个字。</p>
-   <div id="confPreview" class="preview note">填写混淆字、规则和例句后，这里显示预览。</div>
-  </div>
-  <div id="enFields" class="hidden">
+   <label>需要练习的字及拼音（每行一个，格式：汉字|拼音）</label><textarea id="confChars" placeholder="的|de&#10;得|de&#10;地|dì"></textarea>
+   <p class="field-help">只维护这一类“语境填空”题型；可以录入多个容易混淆的字，也可以只录入一个经常写不出的字，不再单独设置“中文单字”类型。竖线支持英文 | 或中文 ｜。</p>
+   <label>包含这些字的词语或句子（每行：内容|正确字）</label><textarea id="confExamples" placeholder="吃_开心|得&#10;美丽＿花朵｜的&#10;努力___学习|地"></textarea>
+   <p class="field-help">每行填写一个词语或句子，用英文下划线 _ 或中文下划线 ＿ 标出要填的位置；用英文竖线 | 或中文竖线 ｜ 分隔正确答案。系统会按答案字自动显示对应拼音，例如：吃___开心（de）。不需要填写用法规则。多音字可在例句后再加一个竖线和该处拼音，例如：得到_机会|得|dé。</p>
+   <div id="confPreview" class="preview note">填写汉字、拼音和对应词语/句子后，这里显示预览。</div>
+  </div>  <div id="enFields" class="hidden">
    <label>英文正确答案（每行一个单词或短语）</label><textarea id="enAnswers" placeholder="cliff&#10;because&#10;look after"></textarea>
    <label>中文提示（与上方逐行对应，用于出题）</label><textarea id="enHints" placeholder="悬崖&#10;因为&#10;照顾"></textarea>
    <label>音节拆分（选填；每行与英文答案对应）</label><textarea id="enSyllables" placeholder="cliff&#10;be-cause&#10;look af-ter"></textarea>
@@ -97,8 +87,10 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
  </div>
 </section>
 <section id="library" class="hidden">
+ <div id="libraryLocked" class="card"><h2>错题库保护</h2><p class="note">错题库与学习记录使用同一个4～6位数字密码。首次进入请设置密码；如果已经设置过学习记录密码，请输入原密码。</p><input type="password" inputmode="numeric" id="libraryPin" placeholder="输入与学习记录相同的密码"><button class="primary" id="libraryUnlock" style="margin-top:10px">进入错题库</button><p id="libraryPinMsg" class="note"></p></div>
+ <div id="libraryContent" class="hidden">
  <div class="card">
-  <h2>批量导入 / 更新错题</h2>
+  <div class="row between"><h2>批量导入 / 更新错题</h2><button id="libraryLock">锁定</button></div>
   <p class="note">可以先下载模板，再让AI或其他工具按模板整理内容，最后导入JSON文件。程序会按错题类型和内容匹配：不存在的新增，已存在的更新题目资料，并保留原有复习等级、学习记录和下次复习日期。导入不会删除错题库中的其他内容。</p>
   <div class="actions">
    <button id="templateBtn">下载空白模板</button>
@@ -114,6 +106,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
   <div class="row"><button id="exportBtn">导出完整备份</button><button id="importBtn">恢复完整备份</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
   <p class="field-help">「批量导入 / 更新」只处理错题内容，不覆盖学习历史；「恢复完整备份」会替换当前全部数据，请谨慎使用。</p>
   <div id="items"></div>
+ </div>
  </div>
 </section>
 <section id="records" class="hidden">
@@ -181,18 +174,25 @@ function renderHome(){
 function renderPrintPreview(){const pool=candidates(),maxGroups=Math.ceil(pool.length/5),requested=Math.max(1,Math.min(30,Number($('printGroups').value)||1)),n=Math.min(requested,maxGroups),selected=pool.slice(0,n*5);let html=`<b>本次默写预览</b><br>可安排：${pool.length}个复习项目（${maxGroups}组）；本次打印：${n}组、${selected.length}个项目。每组固定5个项目，一个项目即使含多个空格也只计1项。`;if(!selected.length)html+='<br>当前模式暂无可练习内容。';else{const groups=buildGroups(selected,n);html+='<br><br>'+groups.map((g,gi)=>`<div style="margin-top:9px;padding-top:7px;border-top:1px solid #ddd"><b>第${gi+1}组（${g.length}项）</b><br>${g.map((entry,j)=>`${j+1}. ${esc(entry.q.prompt).replace(/\n/g,'<br>')}`).join('<br>')}</div>`).join('')} $('printPreview').innerHTML=html}
 function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).length?(i.related||[]).join('、'):'按拼音默写'}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
 
-function resetAddFields(){ $('charText').value='';$('related').value='';$('relatedPinyin').value='';$('wordText').value='';$('wordPinyin').value='';$('wordMeaning').value='';$('confChars').value='';$('confRules').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('enSyllables').value='';$('enIpa').value='';$('addMsg').textContent='';refreshPreviews() }
-function switchAddType(){const t=$('addType').value;$('wordFields').classList.toggle('hidden',t!=='zh-word');$('charFields').classList.toggle('hidden',t!=='zh-char');$('confFields').classList.toggle('hidden',t!=='zh-confuse');$('enFields').classList.toggle('hidden',t!=='en');$('addMsg').textContent='';refreshPreviews() }
+function resetAddFields(){ $('wordText').value='';$('wordPinyin').value='';$('wordMeaning').value='';$('confChars').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('enSyllables').value='';$('enIpa').value='';$('addMsg').textContent='';refreshPreviews() }
+function switchAddType(){const t=$('addType').value;$('wordFields').classList.toggle('hidden',t!=='zh-word');$('confFields').classList.toggle('hidden',t!=='zh-confuse');$('enFields').classList.toggle('hidden',t!=='en');$('addMsg').textContent='';refreshPreviews() }
 $('addType').onchange=switchAddType;
-function parseRuleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {char:(p[0]||'').trim(),rule:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.char&&x.rule)}
-function parseExampleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {prompt:(p[0]||'').trim().replace(/_{2,}/g,'___'),answer:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.prompt&&x.answer)}
+function normalizeBlank(s){return String(s||'').replace(/[_＿]+/g,'___')}
+function splitPipe(s){return String(s||'').split(/[|｜]/)}
+function parseConfCharLines(s){
+ return splitLines(s).flatMap(line=>line.split(/[；;，,]/).map(x=>x.trim()).filter(Boolean)).map(line=>{const p=splitPipe(line);return {char:(p[0]||'').trim(),pinyin:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.char||x.pinyin);
+}
+function parseConfExampleLines(s){
+ return splitLines(s).map(line=>{const p=splitPipe(line);return {prompt:normalizeBlank((p[0]||'').trim()),answer:(p[1]||'').trim(),pinyin:(p[2]||'').trim()}}).filter(x=>x.prompt||x.answer);
+}
 function refreshPreviews(){
  const wt=$('wordText').value.trim(),wp=$('wordPinyin').value.trim(),wm=$('wordMeaning').value.trim();$('wordPreview').innerHTML=wt&&wp&&wm?'<b>出题预览：</b><br>拼音：'+esc(wp)+'<br>解释：'+esc(wm)+'<br><b>正确答案：</b>'+esc(wt):'填写词语、拼音和解释后，这里显示出题预览。';
- const c=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);if(c&&words.length){const valid=words.filter(w=>w.includes(c));$('charPreview').innerHTML='<b>出题预览（拼音提示＋挖空）：</b><br>'+valid.map(w=>{const n=words.indexOf(w);return esc(pinyins[n]||'（待补拼音）')+'：'+esc(w.replace(c,'___'))}).join('　　')}else if(c&&!words.length){$('charPreview').innerHTML='<b>出题预览（根据拼音默写单字）：</b><br>'+esc(pinyins[0]||'（请填写目标字拼音）')+'：___'}else{$('charPreview').textContent='先填写一个目标汉字；关联词语可以留空。填写拼音后可预览出题方式。'}
- const chars=parseChars($('confChars').value),rules=parseRuleLines($('confRules').value),examples=parseExampleLines($('confExamples').value);let preview='';if(chars.length&&examples.length){preview='<b>自动组题预览：</b><br>'+examples.slice(0,5).map(x=>esc(x.prompt)+' <span class="tag">答案：'+esc(x.answer)+'</span>').join('<br>')+'<br><br><b>规则：</b><br>'+rules.map(x=>esc(x.char)+'：'+esc(x.rule)).join('<br>')}else preview='填写混淆字、每个字的用法规则和练习句子后，这里显示预览。';$('confPreview').innerHTML=preview;
+ const chars=parseConfCharLines($('confChars').value),examples=parseConfExampleLines($('confExamples').value),pinyinMap=Object.fromEntries(chars.map(x=>[x.char,x.pinyin]));let preview='';
+ if(chars.length&&examples.length){preview='<b>拼音提示＋语境填空预览：</b><br>'+examples.slice(0,8).map(x=>esc(x.prompt)+'（'+esc(x.pinyin||pinyinMap[x.answer]||'待补拼音')+'） <span class="tag">答案：'+esc(x.answer)+'</span>').join('<br>')}
+ else preview='先按“汉字|拼音”录入要练习的字，再按“词语或句子|正确字”录入例句。';$('confPreview').innerHTML=preview;
  const ea=splitLines($('enAnswers').value),eh=splitLines($('enHints').value),es=splitOptionalLines($('enSyllables').value),ei=splitOptionalLines($('enIpa').value);$('enPreview').innerHTML=ea.length&&eh.length?'<b>练习预览（只显示中文提示）：</b><br>'+ea.slice(0,Math.min(ea.length,eh.length,5)).map((a,i)=>esc(eh[i])+' <span class="tag">正确答案：'+esc(a)+'</span><div class="field-help">'+esc(es[i]||getEnglishPronunciation({text:a}).syllables)+' · '+esc(ei[i]||getEnglishPronunciation({text:a}).ipa)+'</div>').join('<br>'):'填写英文正确答案和逐行对应的中文提示。';
 }
-['wordText','wordPinyin','wordMeaning','charText','related','relatedPinyin','confChars','confRules','confExamples','enAnswers','enHints','enSyllables','enIpa'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
+['wordText','wordPinyin','wordMeaning','confChars','confExamples','enAnswers','enHints','enSyllables','enIpa'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
 // 英式英语发音资料：常见词提供离线内置条目；其他词可通过录入或批量导入维护。
 const EN_PRONUNCIATION={
  'convenient':{syllables:'con-ve-nient',ipa:'/kənˈviːniənt/'},
@@ -274,28 +274,24 @@ function englishAnswerHtml(q){
 }
 
 function itemKey(type,text){const value=String(text).trim();return type==='zh-confuse'?type+':'+parseChars(value).slice().sort().join(''):type+':'+value.toLocaleLowerCase()}
-function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char'){if(!(data.related||[]).length){old.related=[];old.relatedPinyin=[];old.charPinyin=data.charPinyin||'';}else{const merged=[...(old.related||[])];const mp=[...(old.relatedPinyin||[])];(data.related||[]).forEach((w,n)=>{const at=merged.indexOf(w);if(at<0){merged.push(w);mp.push((data.relatedPinyin||[])[n]||'')}else if((data.relatedPinyin||[])[n])mp[at]=(data.relatedPinyin||[])[n]});old.related=merged;old.relatedPinyin=mp;old.charPinyin='';}}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning;}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
+function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-confuse'){old.chars=data.chars;old.examples=data.examples;delete old.rules;}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning;}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
 $('saveAdd').onclick=()=>{
  const type=$('addType').value;let count=0,updated=0;
  if(type==='zh-word'){
   const word=$('wordText').value.trim(),pinyin=$('wordPinyin').value.trim(),meaning=$('wordMeaning').value.trim();
   if(!word||!pinyin||!meaning){$('addMsg').textContent='请填写目标词语、拼音和词语解释。';return}
   const result=addItem({type,text:word,pinyin,meaning});result==='updated'?updated++:count++;
- }else if(type==='zh-char'){
-  const ch=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);
-  if(Array.from(ch).length!==1){$('addMsg').textContent='请一次录入一个汉字，例如：示。';return}
-  if(words.some(w=>!w.includes(ch))){$('addMsg').textContent=`每个关联词语都必须包含目标字「${ch}」。`;return}
-  if(words.length&&(pinyins.length!==words.length||pinyins.some(x=>!x))){$('addMsg').textContent=`关联词语有${words.length}行，拼音有${pinyins.length}行。请逐行填写对应拼音，数量必须一致。`;return}
-  if(!words.length&&(pinyins.length!==1||!pinyins[0])){$('addMsg').textContent='未填写关联词语时，请只填写一行目标字的拼音，例如：shì。';return}
-  const result=addItem({type,text:ch,related:words,relatedPinyin:words.length?pinyins:[],charPinyin:words.length?'':pinyins[0]});result==='updated'?updated++:count++;
  }else if(type==='zh-confuse'){
-  const chars=parseChars($('confChars').value),rules=parseRuleLines($('confRules').value),examples=parseExampleLines($('confExamples').value);
-  if(chars.length<2||chars.length>5||new Set(chars).size!==chars.length){$('addMsg').textContent='请输入2～5个不同的混淆字，例如：的/得/地。';return}
-  const missingRules=chars.filter(c=>!rules.some(r=>r.char===c));if(missingRules.length){$('addMsg').textContent='请为每个混淆字填写用法规则，缺少：'+missingRules.join('、');return}
-  if(!examples.length){$('addMsg').textContent='请至少录入练习句子，格式：句子|正确字，并用___标记空格。';return}
-  const invalid=examples.filter(x=>(x.prompt.match(/___/g)||[]).length!==1||!chars.includes(x.answer));if(invalid.length){$('addMsg').textContent='练习句子格式有误：每行必须且只能包含一个___，且答案必须是本组混淆字之一。';return}
-  const missingExamples=chars.filter(c=>!examples.some(x=>x.answer===c));if(missingExamples.length){$('addMsg').textContent='每个混淆字至少需要一条例句，缺少：'+missingExamples.join('、');return}
-  const text=chars.join('/');const result=addItem({type,text,rules,examples});result==='updated'?updated++:count++;
+  const chars=parseConfCharLines($('confChars').value),examples=parseConfExampleLines($('confExamples').value);
+  if(!chars.length){$('addMsg').textContent='请至少录入一个汉字及其拼音，格式例如：示|shì。';return}
+  if(chars.some(x=>Array.from(x.char).length!==1||!/[\u4e00-\u9fff]/.test(x.char)||!x.pinyin)){ $('addMsg').textContent='汉字及拼音格式有误。每行填写一个汉字|拼音，例如：的|de。';return}
+  if(new Set(chars.map(x=>x.char)).size!==chars.length){$('addMsg').textContent='汉字列表中有重复字，请检查后再添加。';return}
+  if(!examples.length){$('addMsg').textContent='请至少录入一个包含目标字的词语或句子，格式：吃_开心|得。';return}
+  const charSet=new Set(chars.map(x=>x.char));
+  const invalid=examples.filter(x=>(x.prompt.match(/___/g)||[]).length!==1||!charSet.has(x.answer));
+  if(invalid.length){$('addMsg').textContent='例句格式有误：每行只能有一个空格标记（_或＿），竖线后填写正确汉字，且答案必须在上方汉字列表中。';return}
+  const missing=chars.filter(c=>!examples.some(x=>x.answer===c.char));if(missing.length){$('addMsg').textContent='以下汉字还没有对应词语或句子：'+missing.map(x=>x.char).join('、');return}
+  const text=chars.map(x=>x.char).join('/');const result=addItem({type,text,chars,examples});result==='updated'?updated++:count++;
  }else{
   const answers=splitLines($('enAnswers').value),hints=splitLines($('enHints').value),syllables=splitOptionalLines($('enSyllables').value),ipas=splitOptionalLines($('enIpa').value);
   if(!answers.length){$('addMsg').textContent='请填写英文正确答案。';return}
@@ -307,12 +303,15 @@ $('saveAdd').onclick=()=>{
  save();const successMessage=`✓ 已保存：新增${count}项，更新${updated}项。输入框已清空，可以继续录入。`;resetAddFields();$('addMsg').textContent=successMessage;renderHome();
 };
 function chooseCharWords(i){const words=(i.related||[]).filter(w=>w.includes(i.text));if(!words.length)return [];const start=(i.seen||0)%words.length;const rotated=words.slice(start).concat(words.slice(0,start));return rotated.slice(0,Math.min(3,rotated.length)).map(w=>({word:w,pinyin:(i.relatedPinyin||[])[(i.related||[]).indexOf(w)]||''}))}
-function chooseConfExamples(i){const chars=parseChars(i.text),all=i.examples||[];return chars.map((c,idx)=>{const list=all.filter(x=>x.answer===c);if(!list.length)return null;return list[((i.seen||0)+idx)%list.length]}).filter(Boolean)}
+function chooseConfExamples(i){
+ const chars=Array.isArray(i.chars)&&i.chars.length?i.chars:parseChars(i.text).map(char=>({char,pinyin:''}));const all=i.examples||[];
+ return chars.map((entry,idx)=>{const c=entry.char||entry;const list=all.filter(x=>x.answer===c);if(!list.length)return null;const ex=list[((i.seen||0)+idx)%list.length];return {...ex,pinyin:ex.pinyin||entry.pinyin||''}}).filter(Boolean);
+}
 function makeQuestion(i){let prompt='',answer='';
  if(i.type==='en'){prompt='中文提示：'+(i.translation||'（缺少中文提示，请到错题库修正）')+'\n请默写对应英文。';answer=i.text}
  else if(i.type==='zh-word'){prompt='拼音：'+(i.pinyin||'（缺少拼音）')+'\n解释：'+(i.meaning||'（缺少词语解释）')+'\n请写出对应词语：___';answer=i.text}
  else if(i.type==='zh-char'){const words=chooseCharWords(i);if(words.length){prompt='请根据拼音提示写出词语中缺少的汉字：\n'+words.map(x=>`${x.pinyin||'（待补拼音）'}：${x.word.replace(i.text,'___')}`).join('　　');answer=words.map(()=>i.text).join('　　')}else{const py=i.charPinyin||(i.relatedPinyin||[])[0]||'（待补拼音）';prompt='请根据拼音写出汉字：\n'+py;answer=i.text}}
- else {const ex=chooseConfExamples(i);prompt=ex.length?'请根据语境填写正确的字：\n'+ex.map((x,n)=>`${n+1}. ${x.prompt}`).join('\n'):'请先为该混淆字组补充例句。';answer=ex.map((x,n)=>`${n+1}. ${x.answer}`).join('\n')}
+ else {const ex=chooseConfExamples(i);prompt=ex.length?'请根据词语/句子和拼音提示填写汉字：\n'+ex.map((x,n)=>`${n+1}. ${x.prompt}（${x.pinyin||'拼音待补'}）`).join('\n'):'请先为该项目补充词语或句子。';answer=ex.map((x,n)=>`${n+1}. ${x.answer}（${x.pinyin||'拼音待补'}）`).join('\n')}
  return {id:i.id,prompt,answer,result:null,initialResult:i.pendingCorrection===true?false:null,finalized:false};
 }
 function buildGroups(items,maxGroups=3){const groups=[];for(let n=0;n<Math.min(maxGroups,Math.ceil(items.length/5));n++){const part=items.slice(n*5,(n+1)*5);if(part.length)groups.push(part.map(item=>({item,q:makeQuestion(item)})))}return groups}
@@ -326,7 +325,7 @@ function renderSession(){if(!session)return;const s=session,time=elapsed();let h
  else if(s.phase==='study'){h+='<p class="note">只学习本轮错误项。先观察规则和字形/拼写，再遮住答案尝试回忆。</p>';s.group.forEach((q,n)=>{const i=db.items.find(x=>x.id===q.id);const answerHtml=i?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<p class="note">${esc(hint(i))}</p></div>`});h+='<div class="actions"><button class="primary" onclick="retry()">记住了 · 重测错误项</button><button onclick="finishGroup()">暂时结束本组</button></div>'}
  else if(s.phase==='between'){const pending=s.group.filter(q=>!q.finalized).length;h+=pending?`<p>本组还有${pending}项未完成纠错，尚未进入复习周期。它们会保留在错题库，后续训练时继续出现。</p>`:`<p>本组已完成。`;h+=`${time>=durationSeconds()?'已达到设定时长，可以结束今日训练。':'可以继续下一组。'}</p><div class="actions"><button class="primary" onclick="nextGroup()" ${time>=durationSeconds()?'disabled':''}>下一组</button><button onclick="endSession()">结束今日训练</button></div>`}
  $('session').innerHTML=h;$('session').classList.remove('hidden')}
-function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-word')return '先根据拼音读出词语，再结合解释回忆完整词形；注意不要只写同音或近义词。';if(i.type==='zh-confuse'){const rules=(i.rules||[]).map(r=>r.char+'：'+r.rule).join('；');return rules||'观察句子语境，比较混淆字的用法。'}if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
+function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-word')return '先根据拼音读出词语，再结合解释回忆完整词形；注意不要只写同音或近义词。';if(i.type==='zh-confuse')return '先读括号中的拼音，再结合词语或句子判断应填写哪个字。';if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
 window.beginGrade=()=>{session.phase='grade';renderSession()};window.mark=(n,v)=>{session.group[n].result=v;renderSession()};
 function updateLongTerm(q,blindCorrect=q.result===true){
  const i=db.items.find(x=>x.id===q.id);if(!i)return;
@@ -398,80 +397,82 @@ $('previewPrintBtn').onclick=openPrintPreview;
 $('previewBackBtn').onclick=closePrintPreview;
 $('previewDoPrintBtn').onclick=doPrint;
 
-function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.type==='zh-word'?`${i.text} — ${i.meaning||'缺少词语解释'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-word'?'中文词语默写':i.type==='zh-confuse'?'用户自定义混淆字':'中文单字';const wordExtra=i.type==='zh-word'?`<div class="field-help">${esc(i.pinyin||'待补拼音')} · ${esc(i.meaning||'待补解释')}</div>`:'';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:i.type==='en'?`<div class="field-help">音节：${esc(getEnglishPronunciation(i).syllables)} · 英式音标：${esc(getEnglishPronunciation(i).ipa)}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${wordExtra}${extra}<div class="note">${kind} · ${i.pendingCorrection?'待完成纠错 · 不计入复习周期':`L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}`}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
+function renderLibrary(){
+ $('libraryLocked').classList.toggle('hidden',unlocked);
+ $('libraryContent').classList.toggle('hidden',!unlocked);
+ if(!unlocked)return;
+ const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.type==='zh-word'?`${i.text} — ${i.meaning||'缺少词语解释'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-word'?'中文词语默写':i.type==='zh-confuse'?'拼音提示＋语境填空': '旧版中文单字（兼容数据）';const wordExtra=i.type==='zh-word'?`<div class="field-help">${esc(i.pinyin||'待补拼音')} · ${esc(i.meaning||'待补解释')}</div>`:'';const confuseExtra=i.type==='zh-confuse'?`<div class="field-help">${(i.chars||parseChars(i.text).map(char=>({char,pinyin:''}))).map(x=>esc(x.char)+'（'+esc(x.pinyin||'待补拼音')+'）').join('、')} · ${(i.examples||[]).length}条例句</div>`:'';const extra=i.type==='zh-char'?`<div class="field-help">旧版数据：${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:i.type==='en'?`<div class="field-help">音节：${esc(getEnglishPronunciation(i).syllables)} · 英式音标：${esc(getEnglishPronunciation(i).ipa)}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${wordExtra}${confuseExtra}${extra}<div class="note">${kind} · ${i.pendingCorrection?'待完成纠错 · 不计入复习周期':`L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}`}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'
+}
 // 批量内容导入：只新增/更新错题内容，不覆盖学习历史和复习进度。
-const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:2,items:[]};
-const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:2,items:[
+const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:3,items:[]};
+const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:3,items:[
  {type:'zh-word',text:'悬崖',pinyin:'xuán yá',meaning:'高而陡的山崖'},
  {type:'zh-word',text:'示范',pinyin:'shì fàn',meaning:'做出榜样供别人学习'},
- {type:'zh-confuse',text:'的/得/地',rules:[{char:'的',rule:'用于修饰名词，表示性质或所属。'},{char:'得',rule:'放在动词或形容词后，引出程度或结果补充。'},{char:'地',rule:'放在修饰语后面，修饰后面的动作。'}],examples:[{prompt:'他吃___很开心',answer:'得'},{prompt:'跑___很快',answer:'得'},{prompt:'美丽___花朵',answer:'的'},{prompt:'蓝色___天空',answer:'的'},{prompt:'认真___学习',answer:'地'},{prompt:'慢慢___走过来',answer:'地'}]},
+ {type:'zh-confuse',chars:[{char:'示',pinyin:'shì'}],examples:[{prompt:'示_范',answer:'示'}]},
+ {type:'zh-confuse',chars:[{char:'的',pinyin:'de'},{char:'得',pinyin:'de'},{char:'地',pinyin:'dì'}],examples:[{prompt:'他吃_很开心',answer:'得'},{prompt:'跑_很快',answer:'得'},{prompt:'美丽_花朵',answer:'的'},{prompt:'认真_学习',answer:'地'}]},
  {type:'en',text:'cliff',translation:'悬崖',syllables:'cliff',ipa:'/klɪf/'},
  {type:'en',text:'because',translation:'因为',syllables:'be-cause',ipa:'/bɪˈkɒz/'},
  {type:'en',text:'convenient',translation:'方便的',syllables:'con-ve-nient',ipa:'/kənˈviːniənt/'},
  {type:'en',text:'look after',translation:'照顾',syllables:'look af-ter',ipa:'/lʊk ˈɑːftə/'}
 ]};
-const AI_IMPORT_PROMPT=`记忆小助手 V1.9｜批量词库生成说明
+const AI_IMPORT_PROMPT=`记忆小助手 V1.10｜批量词库生成说明
 
-任务：把我提供的孩子错题整理成记忆小助手可导入的JSON。只整理我明确提供的错误项目，不要自行添加未提供的词语、混淆字或英文内容。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
+任务：把我提供的孩子错题整理成记忆小助手可导入的JSON。只整理用户明确提供的错字、混淆字、词语、句子和英文内容。不要自行增加未提供的学习内容；尤其不要为混淆字编造用法规则。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
 
 顶层结构：
 {
   "format": "memory-helper-bulk-import",
-  "version": 2,
+  "version": 3,
   "items": []
 }
 
-中文题库有两种主要类型，必须按内容选择正确类型：
+只允许三种type：zh-word、zh-confuse、en。不要使用zh-char；中文单字默写也统一用zh-confuse，chars数组只放一个字即可。
 
-1）中文词语默写（type固定为"zh-word"）
-适用于：孩子不会写一个完整词语，需要根据拼音和词语解释写出完整词语。
+1）中文词语默写（type="zh-word"）
+适用于：根据词语拼音和解释，写出完整词语。
 字段：
-- text：完整中文词语，是唯一正确答案。
-- pinyin：该词语的标准拼音，必须包含正确声调，例如"xuán yá"。
-- meaning：简洁、准确的词语解释，作为默写提示。
-练习时App显示拼音和解释，孩子写出text。不要把text写进提示字段，不要把解释当成答案。
+- text：完整中文词语，作为唯一正确答案。
+- pinyin：该词语的标准拼音，包含声调。
+- meaning：简洁准确的词语解释。
 示例：
 {"type":"zh-word","text":"悬崖","pinyin":"xuán yá","meaning":"高而陡的山崖"}
 
-2）中文易混淆单字（type固定为"zh-confuse"）
-适用于：孩子容易把两个或多个汉字混淆，需要放在词语或句子中，根据语境写出正确的单字。
+2）中文混淆字/单字语境默写（type="zh-confuse"）
+适用于：孩子容易混淆多个字，或某个字总是写不出来。程序不具备自动理解汉字用法、自动创作例句的能力，因此只需要维护“要练习的字及其拼音”以及“这个字实际出现的词语或句子”。不要提供rules、rule、explanation等用法规则字段。
 字段：
-- text：只使用用户提供的2至5个混淆汉字，以斜杠分隔，例如"的/得/地"。不得擅自增加、删除或替换汉字。
-- rules：数组，每个混淆字恰好一条规则，字段为char和rule；规则简明说明该字的用法差异。
-- examples：数组，每条包含prompt和answer。prompt必须且只能包含一个连续的"___"；answer必须是text中的一个字。
-出题句子可以是词语或完整句子，必须自然、语义明确、答案唯一。不能为了凑数量生成有歧义或不自然的句子。每个混淆字至少有一条例句，建议每个字准备2至3条例句。
+- chars：数组，每个对象包含char和pinyin。char必须是一个汉字；pinyin是该字在本组练习中的读音，必须填写声调（轻声可按规范写轻声或数字调）。一个字也允许单独作为一组。
+- examples：数组，每个对象包含prompt、answer，可选pinyin。prompt是包含一个空格的词语或句子；空格可用英文下划线_或中文下划线＿表示，程序会统一处理。answer是空格处应填写的一个汉字，必须出现在chars中。若该字在此例句中的读音与chars中的默认拼音不同，可在该条example中增加pinyin覆盖默认读音。
+- 每个chars中的汉字至少对应一条example。每条prompt必须且只能有一个空格标记。例句必须来自用户提供的材料或经用户确认的内容，不要擅自编造。若用户给出的是完整词语/句子（其中包含正确字），请只把该正确字在prompt中的一个对应位置替换为英文_，answer填写被挖去的字；不要改写原句。如果无法判断应挖去哪个字或有多个合理答案，先不要生成该条。
+- 为降低手工录入难度，人工文本也支持格式：汉字|拼音（每行一个）；例句|答案（每行一个）；多音字可用例句|答案|该处拼音。竖线同时支持英文|和中文｜；空格标记同时支持英文_和中文＿。
 示例：
-{"type":"zh-confuse","text":"的/得/地","rules":[{"char":"的","rule":"用于修饰名词"},{"char":"得","rule":"用于补充程度或结果"},{"char":"地","rule":"用于修饰后面的动作"}],"examples":[{"prompt":"跑___很快","answer":"得"},{"prompt":"美丽___花朵","answer":"的"},{"prompt":"认真___学习","answer":"地"}]}
+{"type":"zh-confuse","chars":[{"char":"的","pinyin":"de"},{"char":"得","pinyin":"de"},{"char":"地","pinyin":"dì"}],"examples":[{"prompt":"吃_开心","answer":"得"},{"prompt":"美丽＿花朵","answer":"的"},{"prompt":"努力___学习","answer":"地"}]}
+单个汉字示例：
+{"type":"zh-confuse","chars":[{"char":"示","pinyin":"shì"}],"examples":[{"prompt":"示_范","answer":"示"}]}
 
-3）英文单词或短语（type固定为"en"）
-适用于：看中文提示，默写英文；批改时需要显示英式英语音节拆分、IPA音标并支持英式朗读。
+3）英文单词或短语（type="en"）
+适用于：看中文提示，默写英文。
 字段：
-- text：英文正确答案，保留正确拼写。
+- text：英文正确答案。
 - translation：中文提示。
-- syllables：按自然拼读/音节划分的英文拼写分段，用连字符连接音节；短语中单词之间保留空格。例如 convenient 写为"con-ve-nient"，look after 写为"look af-ter"。不要简单按字母平均切分。
-- ipa：英式英语IPA音标，使用斜线包围，例如"/kənˈviːniənt/"。标注主重音，采用英式读音，不要误用美式音标。
-方向固定为中文提示→英文作答，绝不能颠倒。
-示例：{"type":"en","text":"convenient","translation":"方便的","syllables":"con-ve-nient","ipa":"/kənˈviːniənt/"}
-如果无法可靠确认音节或英式IPA，不要猜测；可以省略syllables或ipa字段，并在JSON外的待补充信息中列出（但如果用户要求最终只输出JSON，则省略不确定字段）。
+- syllables：可选，真实音节拆分，使用连字符；短语保留单词空格。
+- ipa：可选，英式英语IPA，使用/ /包围。
+方向固定为中文提示→英文作答，绝不能颠倒。无法可靠确认音节或英式音标时省略，不要猜。
+示例：
+{"type":"en","text":"convenient","translation":"方便的","syllables":"con-ve-nient","ipa":"/kənˈviːniənt/"}
 
-兼容说明：旧版中文单字类型"zh-char"仍可导入，但新整理的中文内容优先使用zh-word（完整词语默写）或zh-confuse（易混淆字语境填空）。只有用户明确要求单个汉字按拼音默写时，才使用zh-char。
-旧式zh-char示例：
-{"type":"zh-char","text":"示","related":[],"pinyin":"shì"}
+导入与更新规则：同一type和同一答案内容视为同一项目。重复项目不要重复输出。不要输出学习等级、复习日期、错误次数或学习历史。
 
-导入规则：同一type和同一text视为同一项目；重复项目只保留一项。不要输出程序不支持的字段。不要把学习等级、复习日期、错误次数、学习历史写入items。
+输出前逐项自检：
+□ 顶层format为memory-helper-bulk-import，version为3，items为数组；只输出标准JSON。
+□ 只使用zh-word、zh-confuse、en；绝不使用zh-char。
+□ zh-word必须包含非空text、pinyin、meaning；拼音与词语读音一致。
+□ zh-confuse必须包含chars和examples数组；chars每项的char恰好一个汉字且pinyin非空；char不能重复。
+□ zh-confuse的examples每项prompt恰好含一个_或＿空格标记，answer恰好一个汉字且属于chars；每个char至少对应一条例句。可选pinyin仅用于覆盖该例句中的读音。
+□ 不要包含rules、rule、解释规则等字段；程序只按给定例句出题，不会自行生成语境。
+□ en必须包含text和translation；syllables、ipa仅在可靠时填写，ipa必须是英式音标。
+□ JSON无注释、无尾逗号、无Markdown围栏，所有字符串正确转义。
 
-输出前必须逐项自检：
-□ 输出是可直接解析的标准JSON；顶层format必须为memory-helper-bulk-import，version为2，items为数组。
-□ 只使用zh-word、zh-confuse、en；只有明确要求单字拼音默写时才使用旧式zh-char。
-□ zh-word：text、pinyin、meaning三个字段均非空；text是完整词语；pinyin与text读音一致且声调正确；meaning解释的是text，简洁明确。
-□ zh-confuse：text中2至5个字且没有重复；rules对text中的每个字恰好各有一条规则，不多不少；examples每条恰好一个___，answer是混淆字组中的一个字；每个字至少有一条例句；句子自然且只有一个合理答案。
-□ en：text是英文正确答案，translation是中文提示；不得颠倒。syllables应按真实音节/自然拼读划分，连字符连接；ipa必须是英式英语IPA并用/ /包围。不得把拼写分段误当成音标。若不确定，不得编造。
-□ 不重复输出同一类型、同一答案的项目。
-□ JSON字符串中的引号正确转义；不含注释、尾逗号、Markdown围栏或JSON以外的内容。
-
-若原始材料不足以确定拼音、词义、混淆规则或唯一答案，不要猜测；将该项目列入“待补充信息”并先不要放入JSON。若用户要求最终只输出JSON，则跳过信息不足的项目，不要编造。
-
-最终只输出JSON对象。`;
+如果原始资料没有给出某个混淆字对应的词语或句子，不要自行补造；可以只输出其他资料完整的项目。最终只输出JSON对象。`;
 
 function downloadText(name,text,mime='application/json'){const blob=new Blob([text],{type:mime+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 $('templateBtn').onclick=()=>downloadText('记忆小助手_批量导入空白模板.json',JSON.stringify(BULK_TEMPLATE,null,2));
@@ -480,42 +481,25 @@ $('promptBtn').onclick=()=>downloadText('记忆小助手_AI生成内容说明.tx
 function normalizeBulkEntry(raw,index){
  const row=index+1;if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error(`第${row}项不是对象`);
  const type=String(raw.type||'').trim(),text=String(raw.text??'').trim();
- if(!['zh-word','zh-char','zh-confuse','en'].includes(type))throw Error(`第${row}项：type必须是zh-word、zh-char、zh-confuse或en`);
- if(!text)throw Error(`第${row}项：text不能为空`);
+ if(!['zh-word','zh-confuse','en'].includes(type))throw Error(`第${row}项：type必须是zh-word、zh-confuse或en；旧版zh-char已取消，请改用zh-confuse`);
  if(type==='zh-word'){
-  const pinyin=String(raw.pinyin??'').trim(),meaning=String(raw.meaning??'').trim();
-  if(!pinyin)throw Error(`第${row}项：zh-word必须填写pinyin拼音`);
-  if(!meaning)throw Error(`第${row}项：zh-word必须填写meaning词语解释`);
-  if(!/[\u4e00-\u9fff]/.test(text))throw Error(`第${row}项：zh-word的text必须是中文词语`);
-  return {type,text,pinyin,meaning};
- }
- if(type==='zh-char'){
-  if(Array.from(text).length!==1)throw Error(`第${row}项：zh-char的text必须是一个汉字`);
-  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x).trim()).filter(Boolean):[];
-  if(related.some(w=>!w.includes(text)))throw Error(`第${row}项：每个related词语都必须包含目标字“${text}”`);
-  if(new Set(related).size!==related.length)throw Error(`第${row}项：related中存在重复词语`);
-  if(related.length){
-   const pinyin=Array.isArray(raw.pinyin)?raw.pinyin.map(x=>String(x).trim()):Array.isArray(raw.relatedPinyin)?raw.relatedPinyin.map(x=>String(x).trim()):[];
-   if(pinyin.length!==related.length||pinyin.some(x=>!x))throw Error(`第${row}项：填写related时，pinyin必须是数组，且与related逐行对应、数量相同`);
-   return {type,text,related,relatedPinyin:pinyin,charPinyin:''};
-  }
-  let charPinyin=typeof raw.pinyin==='string'?raw.pinyin.trim():(typeof raw.charPinyin==='string'?raw.charPinyin.trim():(Array.isArray(raw.pinyin)&&raw.pinyin.length===1?String(raw.pinyin[0]).trim():''));
-  if(!charPinyin)throw Error(`第${row}项：related为空时，必须用pinyin字符串填写目标字读音，例如“shì”`);
-  return {type,text,related:[],relatedPinyin:[],charPinyin};
+  if(!text)throw Error(`第${row}项：text不能为空`);const pinyin=String(raw.pinyin??'').trim(),meaning=String(raw.meaning??'').trim();
+  if(!pinyin)throw Error(`第${row}项：zh-word必须填写pinyin拼音`);if(!meaning)throw Error(`第${row}项：zh-word必须填写meaning词语解释`);if(!/[\u4e00-\u9fff]/.test(text))throw Error(`第${row}项：zh-word的text必须是中文词语`);return {type,text,pinyin,meaning};
  }
  if(type==='zh-confuse'){
-  const chars=parseChars(text);
-  if(chars.length<2||chars.length>5||new Set(chars).size!==chars.length)throw Error(`第${row}项：混淆字组须包含2～5个不同汉字，text用“/”分隔`);
-  if(!Array.isArray(raw.rules)||!Array.isArray(raw.examples))throw Error(`第${row}项：rules和examples必须是数组`);
-  const rules=raw.rules.map(r=>({char:String(r?.char||'').trim(),rule:String(r?.rule||'').trim()})).filter(r=>r.char&&r.rule);
-  const examples=raw.examples.map(x=>({prompt:String(x?.prompt||'').trim().replace(/_{2,}/g,'___'),answer:String(x?.answer||'').trim()})).filter(x=>x.prompt&&x.answer);
-  const missingRules=chars.filter(c=>!rules.some(r=>r.char===c));if(missingRules.length)throw Error(`第${row}项：缺少混淆字规则：${missingRules.join('、')}`);if(rules.some(r=>!chars.includes(r.char))||new Set(rules.map(r=>r.char)).size!==rules.length)throw Error(`第${row}项：rules包含组外汉字或重复规则。`);
-  const invalid=examples.filter(x=>(x.prompt.match(/___/g)||[]).length!==1||!chars.includes(x.answer));if(!examples.length||invalid.length)throw Error(`第${row}项：examples须有题目，prompt必须且只能含一个___，answer必须是混淆字组中的一个字`);
-  const missingExamples=chars.filter(c=>!examples.some(x=>x.answer===c));if(missingExamples.length)throw Error(`第${row}项：以下字缺少例句：${missingExamples.join('、')}`);
-  return {type,text:chars.join('/'),rules,examples};
+  if(!Array.isArray(raw.chars)||!raw.chars.length)throw Error(`第${row}项：zh-confuse必须提供chars数组，每个字包含char和pinyin`);
+  const chars=raw.chars.map(x=>({char:String(x?.char??'').trim(),pinyin:String(x?.pinyin??'').trim()}));
+  if(chars.some(x=>Array.from(x.char).length!==1||!/[\u4e00-\u9fff]/.test(x.char)||!x.pinyin))throw Error(`第${row}项：chars中每项必须是一个汉字，并填写拼音`);
+  if(new Set(chars.map(x=>x.char)).size!==chars.length)throw Error(`第${row}项：chars中存在重复汉字`);
+  if(!Array.isArray(raw.examples)||!raw.examples.length)throw Error(`第${row}项：examples必须包含词语或句子`);
+  const examples=raw.examples.map(x=>({prompt:normalizeBlank(String(x?.prompt??'').trim()),answer:String(x?.answer??'').trim(),pinyin:String(x?.pinyin??'').trim()}));
+  const charSet=new Set(chars.map(x=>x.char));const invalid=examples.filter(x=>(x.prompt.match(/___/g)||[]).length!==1||Array.from(x.answer).length!==1||!charSet.has(x.answer));
+  if(invalid.length)throw Error(`第${row}项：每条例句prompt必须且只能有一个_或＿空格，answer必须是chars中的一个汉字`);
+  const missing=chars.filter(c=>!examples.some(x=>x.answer===c.char));if(missing.length)throw Error(`第${row}项：以下汉字缺少对应例句：${missing.map(x=>x.char).join('、')}`);
+  const canonicalText=chars.map(x=>x.char).join('/');if(text&&parseChars(text).slice().sort().join('')!==chars.map(x=>x.char).slice().sort().join(''))throw Error(`第${row}项：如填写text，必须与chars中的汉字一致`);
+  return {type,text:canonicalText,chars,examples};
  }
- const translation=String(raw.translation??'').trim(),syllables=String(raw.syllables??'').trim(),ipa=String(raw.ipa??'').trim();if(!translation)throw Error(`第${row}项：英文项目必须填写translation中文提示`);if(ipa&&!/^\/.+\/$/.test(ipa))throw Error(`第${row}项：ipa音标请使用英式IPA，并用斜线包围，例如 /kənˈviːniənt/`);
- return {type,text,translation,syllables,ipa};
+ if(!text)throw Error(`第${row}项：text不能为空`);const translation=String(raw.translation??'').trim(),syllables=String(raw.syllables??'').trim(),ipa=String(raw.ipa??'').trim();if(!translation)throw Error(`第${row}项：英文项目必须填写translation中文提示`);if(ipa&&!/^\/.+\/$/.test(ipa))throw Error(`第${row}项：ipa音标请使用英式IPA，并用斜线包围，例如 /kənˈviːniənt/`);return {type,text,translation,syllables,ipa};
 }
 function findExisting(data){const key=itemKey(data.type,data.text);return db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key)}
 $('bulkFile').onchange=async e=>{
@@ -531,7 +515,7 @@ $('bulkFile').onchange=async e=>{
   let html=`<b>导入检查结果</b><br>文件共${rawItems.length}项；有效${normalized.length}项；预计新增${added}项；预计更新${updated}项。`;
   if(errors.length)html+='<br><br><b style="color:#a52222">以下项目存在问题，必须修正文件后重新导入：</b><br>'+errors.map(esc).join('<br>');
   else if(!normalized.length)html+='<br>文件中没有可导入的内容。';
-  else html+='<br><br>确认导入后，已存在项目只更新词语、规则、例句或中文提示；原有复习等级、下次复习日期、错误次数和学习历史均保留。';
+  else html+='<br><br>确认导入后，已存在项目只更新词语、拼音、例句或中文提示；原有复习等级、下次复习日期、错误次数和学习历史均保留。';
   $('bulkPreview').innerHTML=html;$('applyBulkBtn').disabled=!!errors.length||!normalized.length;
  }catch(err){pendingBulk=null;$('bulkPreview').textContent='无法读取文件：'+err.message;$('applyBulkBtn').disabled=true}
 };
@@ -539,12 +523,23 @@ $('applyBulkBtn').onclick=()=>{
  if(!pendingBulk||!pendingBulk.items.length)return;
  if(!confirm(`确认导入吗？\n新增：${pendingBulk.added}项\n更新：${pendingBulk.updated}项\n原有学习记录和复习进度会保留。`))return;
  let added=0,updated=0;
- for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char'){old.related=data.related;old.relatedPinyin=data.relatedPinyin;old.charPinyin=data.charPinyin||'';}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
+ for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-confuse'){old.chars=data.chars;old.examples=data.examples;delete old.rules;}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
  save();pendingBulk=null;$('bulkFile').value='';$('bulkPreview').textContent=`✓ 导入完成：新增${added}项，更新${updated}项。原有复习进度和学习历史已保留。`;$('applyBulkBtn').disabled=true;renderLibrary();renderHome();
 };
 $('filter').onchange=renderLibrary;window.removeItem=id=>{if(!confirm('确定删除此项目？'))return;db.items=db.items.filter(i=>i.id!==id);save();renderLibrary();renderHome()};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='记忆小助手备份-'+dateAt()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.items)||!Array.isArray(obj.history))throw Error();if(!confirm('导入将替换当前全部数据，是否继续？'))return;db=obj;if(!db.settings)db.settings={dailyMinutes:20};save();renderLibrary();renderHome();alert('导入成功。')}catch{alert('备份文件格式不正确。')}e.target.value=''};
-$('unlock').onclick=()=>{const p=$('pin').value;if(!/^\d{4,6}$/.test(p)){$('pinMsg').textContent='请输入4～6位数字';return}if(db.pin===null){db.pin=p;save()}else if(db.pin!==p){$('pinMsg').textContent='密码错误';return}unlocked=true;renderRecords()};$('lock').onclick=()=>{unlocked=false;$('pin').value='';renderRecords()};
+function checkSharedPin(inputId,msgId){
+ const p=$(inputId).value;
+ if(!/^\d{4,6}$/.test(p)){$(msgId).textContent='请输入4～6位数字';return false}
+ if(db.pin===null){db.pin=p;save()}else if(db.pin!==p){$(msgId).textContent='密码错误';return false}
+ unlocked=true;$('pin').value='';$('libraryPin').value='';$('pinMsg').textContent='';$('libraryPinMsg').textContent='';
+ renderLibrary();renderRecords();return true;
+}
+$('unlock').onclick=()=>checkSharedPin('pin','pinMsg');
+$('libraryUnlock').onclick=()=>checkSharedPin('libraryPin','libraryPinMsg');
+function lockSharedAreas(){unlocked=false;$('pin').value='';$('libraryPin').value='';renderLibrary();renderRecords()}
+$('lock').onclick=lockSharedAreas;
+$('libraryLock').onclick=lockSharedAreas;
 function renderRecords(){$('locked').classList.toggle('hidden',unlocked);$('unlocked').classList.toggle('hidden',!unlocked);if(!unlocked)return;const h=db.history,correct=h.filter(x=>x.correct).length;$('recordSummary').innerHTML=`<div class="grid"><div class="stat"><small>首次盲测记录</small><b>${h.length}</b></div><div class="stat"><small>首次盲测正确率</small><b>${h.length?Math.round(correct/h.length*100):0}%</b></div></div>`;$('history').innerHTML='<h3>最近记录</h3>'+h.slice(0,80).map(x=>`<div class="listitem">${esc(x.text)} · ${x.correct?'✓ 正确':'✕ 错误'} <small>${new Date(x.date).toLocaleString('zh-CN')}</small></div>`).join('')}
 renderHome();switchAddType();
 </script>
