@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.7</title>
+<title>记忆小助手 V1.9</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -24,15 +24,17 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 .en-print-table th:first-child,.en-print-table td:first-child{width:42%}
 .en-print-table tbody td{height:11mm}
 .en-write-line{display:block;height:6mm;border-bottom:1px solid #777}
+.english-answer{line-height:1.7}.english-full{font-size:20px;letter-spacing:.3px}.english-detail{margin-top:4px}.speak-btn{margin-top:9px;background:#e8f0ff;color:#174a8b;padding:9px 13px;min-height:38px;font-size:14px}
 @media(max-width:600px){.preview-paper{padding:6mm}.preview-toolbar button{padding:10px;font-size:13px}}
 @media(min-width:800px){.app{padding-left:28px;padding-right:28px}header{margin-left:-28px;margin-right:-28px}.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}}
 @media(max-width:430px){.app{padding-left:11px;padding-right:11px}header{margin-left:-11px;margin-right:-11px}.tabs button{min-width:calc(50% - 5px)}.card{padding:14px}.grid{gap:8px}}
-@media print{@page{size:A4;margin:10mm}body{background:#fff}.app,.preview-screen{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}.print-group{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid}.print-group-title{font-size:10.5pt;font-weight:700;margin:0 0 2mm}.print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}.en-print-table th:first-child,.en-print-table td:first-child{width:42%}.en-print-table tbody td{height:11mm}.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}}
+@media print{@page{size:A4;margin:10mm}body{background:#fff}.app,.preview-screen{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}.print-group{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid}.print-group-title{font-size:10.5pt;font-weight:700;margin:0 0 2mm}.print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}.en-print-table th:first-child,.en-print-table td:first-child{width:42%}.en-print-table tbody td{height:11mm}.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}
+.english-answer{line-height:1.7}.english-full{font-size:20px;letter-spacing:.3px}.english-detail{margin-top:4px}.speak-btn{margin-top:9px;background:#e8f0ff;color:#174a8b;padding:9px 13px;min-height:38px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.7 · 盲测动态复习 · 新词随到期项练习 · 英文表格打印</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.9 · 英式英语朗读 · 音节拆分 · 音标辅助</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
@@ -59,7 +61,14 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 <section id="add" class="hidden">
  <div class="card">
   <h2>快速添加错题</h2>
-  <label>学习类型</label><select id="addType"><option value="zh-char">中文单字（不会写）</option><option value="zh-confuse">中文混淆字组（容易写错）</option><option value="en">英文单词 / 短语（中译英）</option></select>
+  <label>学习类型</label><select id="addType"><option value="zh-word">中文词语（拼音＋解释默写）</option><option value="zh-confuse">中文混淆字（词语/句子填空）</option><option value="en">英文单词 / 短语（中译英）</option><option value="zh-char">中文单字（旧式拼音默写）</option></select>
+  <div id="wordFields" class="hidden">
+   <label>目标词语（正确答案）</label><input id="wordText" placeholder="例如：悬崖">
+   <label>拼音提示</label><input id="wordPinyin" placeholder="例如：xuán yá">
+   <label>词语解释</label><textarea id="wordMeaning" placeholder="例如：高而陡的山崖"></textarea>
+   <p class="field-help">练习时只显示拼音和解释，孩子需要写出完整词语。批改时以“目标词语”为标准答案。</p>
+   <div id="wordPreview" class="preview note">填写词语、拼音和解释后，这里显示出题预览。</div>
+  </div>
   <div id="charFields">
    <label>目标字（一次录入一个汉字）</label><input id="charText" maxlength="2" placeholder="例如：示">
    <label>关联词语（选填；每行一个，必须包含目标字）</label><textarea id="related" placeholder="可留空；如填写：示范&#10;表示&#10;提示"></textarea>
@@ -79,7 +88,9 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
   <div id="enFields" class="hidden">
    <label>英文正确答案（每行一个单词或短语）</label><textarea id="enAnswers" placeholder="cliff&#10;because&#10;look after"></textarea>
    <label>中文提示（与上方逐行对应，用于出题）</label><textarea id="enHints" placeholder="悬崖&#10;因为&#10;照顾"></textarea>
-   <p class="field-help">录入顺序固定为「英文答案 → 中文提示」。练习时只显示中文，孩子写英文；批改时正确答案显示英文。两栏行数必须一致。</p>
+   <label>音节拆分（选填；每行与英文答案对应）</label><textarea id="enSyllables" placeholder="cliff&#10;be-cause&#10;look af-ter"></textarea>
+   <label>英式音标（选填；每行与英文答案对应）</label><textarea id="enIpa" placeholder="/klɪf/&#10;/bɪˈkɒz/&#10;/lʊk ˈɑːftə/"></textarea>
+   <p class="field-help">录入顺序固定为「英文答案 → 中文提示」。自然拼读/音节拆分和音标可选填；每行与英文答案对应，某个词暂时不填时保留空行，不要删除该行。程序内置常见词条，其他词可在这里维护，或通过批量导入补充。练习时只显示中文，孩子写英文；批改时显示完整拼写、音节拆分、英式音标和朗读按钮。</p>
    <div id="enPreview" class="preview note">填写英文答案和中文提示后，这里显示出题预览。</div>
   </div>
   <button class="primary" id="saveAdd" style="margin-top:14px;width:100%">加入错题库</button><p id="addMsg" class="note" role="status"></p>
@@ -131,17 +142,21 @@ function makeId(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+D
 function dateAt(days=0){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function splitLines(s){return String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function splitOptionalLines(s){if(!String(s||'').trim())return [];const a=String(s).split(/\r?\n/).map(x=>x.trim());while(a.length&&!a[a.length-1])a.pop();return a}
 function splitWords(s){return String(s||'').split(/[，,、;；\n]/).map(x=>x.trim()).filter(Boolean)}
 function parseChars(s){return Array.from(String(s||'').replace(/[\s，,、;；|]+/g,'/').split('/').map(x=>x.trim()).filter(Boolean).join(''))}
 function isMode(i){return mode==='en'?i.type==='en':i.type!=='en'}
-function due(){return db.items.filter(i=>isMode(i)&&(i.next||dateAt())<=dateAt()).sort((a,b)=>(b.fail||0)-(a.fail||0)||(a.next||'').localeCompare(b.next||''))}
+function due(){return db.items.filter(i=>isMode(i)&&(i.next||dateAt())<=dateAt()).sort((a,b)=>(Number(b.pendingCorrection===true)-Number(a.pendingCorrection===true))||(b.fail||0)-(a.fail||0)||(a.next||'').localeCompare(b.next||''))}
 function candidates(){
  const dueItems=due(),dueIds=new Set(dueItems.map(i=>i.id));
- // Newly added/imported items join today's blind test after all due reviews.
- // Previously tested items only return when their next-review date is due.
- const fresh=db.items.filter(i=>isMode(i)&&Number(i.seen||0)===0&&!dueIds.has(i.id))
+ // Unfinished first-blind-test errors stay pending until a later attempt is written correctly.
+ const pending=db.items.filter(i=>isMode(i)&&i.pendingCorrection===true&&!dueIds.has(i.id))
   .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
- return dueItems.concat(fresh);
+ const pendingIds=new Set([...dueItems,...pending].map(i=>i.id));
+ // New entries join today's blind test after due and pending-correction items.
+ const fresh=db.items.filter(i=>isMode(i)&&Number(i.seen||0)===0&&!pendingIds.has(i.id))
+  .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
+ return dueItems.concat(pending,fresh);
 }
 function selectedCandidates(){const n=Math.max(1,Math.min(30,Number($('printGroups')?.value||db.settings?.printGroups)||3));return candidates().slice(0,n*5)}
 function dailyMinutes(){const n=Number(db.settings?.dailyMinutes||20);return Math.min(90,Math.max(5,Number.isFinite(n)?n:20))}
@@ -153,35 +168,120 @@ $('dailyMinutes').onchange=e=>{const n=Math.min(90,Math.max(5,Number(e.target.va
 $('printGroups').oninput=renderPrintPreview;
 $('printGroups').onchange=e=>{const n=Math.min(30,Math.max(1,Number(e.target.value)||3));db.settings={...(db.settings||{}),printGroups:n};save();e.target.value=n;renderPrintPreview()};
 function renderHome(){
- const ready=due(),all=db.items.filter(isMode),pool=candidates(),fresh=pool.filter(i=>Number(i.seen||0)===0).length;
+ const ready=due(),all=db.items.filter(isMode),pool=candidates(),pending=pool.filter(i=>i.pendingCorrection===true).length,fresh=pool.filter(i=>Number(i.seen||0)===0&&i.pendingCorrection!==true).length;
  $('dueCount').textContent=pool.length;
  $('startBtn').disabled=!!session||!pool.length;
  $('printBtn').disabled=!pool.length;
  $('startBtn').textContent=pool.length?'开始今日盲测':(all.length?'暂无可练习内容':'先添加错题');
  $('printBtn').textContent=pool.length?'🖨 打印今日默写':'🖨 暂无可打印内容';
- $('homeNote').textContent=pool.length?`今日可练习${pool.length}项：到期复习${ready.length}项，新入库首次盲测${fresh}项。每组5个项目；训练时长${dailyMinutes()}分钟。已练习项目将根据首次盲测结果安排下次复习。`:(all.length?'今天没有到期复习项目，也没有尚未练习的新项目。已练习内容会按盲测结果在到期后再次出现。':'当前模式还没有错题，请先添加内容。');
+ $('homeNote').textContent=pool.length?`今日可练习${pool.length}项：到期复习${ready.length}项，待完成纠错${pending}项，新入库首次盲测${fresh}项。每组5个项目；训练时长${dailyMinutes()}分钟。`:(all.length?'今天没有到期复习项目，也没有尚未练习的新项目。已练习内容会按盲测结果在到期后再次出现。':'当前模式还没有错题，请先添加内容。');
  $('dailyMinutes').value=dailyMinutes();$('printGroups').max=30;$('printGroups').value=db.settings?.printGroups||$('printGroups').value||3;
  renderPrintPreview();if(session)renderSession()
 }
 function renderPrintPreview(){const pool=candidates(),maxGroups=Math.ceil(pool.length/5),requested=Math.max(1,Math.min(30,Number($('printGroups').value)||1)),n=Math.min(requested,maxGroups),selected=pool.slice(0,n*5);let html=`<b>本次默写预览</b><br>可安排：${pool.length}个复习项目（${maxGroups}组）；本次打印：${n}组、${selected.length}个项目。每组固定5个项目，一个项目即使含多个空格也只计1项。`;if(!selected.length)html+='<br>当前模式暂无可练习内容。';else{const groups=buildGroups(selected,n);html+='<br><br>'+groups.map((g,gi)=>`<div style="margin-top:9px;padding-top:7px;border-top:1px solid #ddd"><b>第${gi+1}组（${g.length}项）</b><br>${g.map((entry,j)=>`${j+1}. ${esc(entry.q.prompt).replace(/\n/g,'<br>')}`).join('<br>')}</div>`).join('')} $('printPreview').innerHTML=html}
 function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).length?(i.related||[]).join('、'):'按拼音默写'}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
 
-function resetAddFields(){ $('charText').value='';$('related').value='';$('relatedPinyin').value='';$('confChars').value='';$('confRules').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('addMsg').textContent='';refreshPreviews() }
-function switchAddType(){const t=$('addType').value;$('charFields').classList.toggle('hidden',t!=='zh-char');$('confFields').classList.toggle('hidden',t!=='zh-confuse');$('enFields').classList.toggle('hidden',t!=='en');$('addMsg').textContent='';refreshPreviews()}
+function resetAddFields(){ $('charText').value='';$('related').value='';$('relatedPinyin').value='';$('wordText').value='';$('wordPinyin').value='';$('wordMeaning').value='';$('confChars').value='';$('confRules').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('enSyllables').value='';$('enIpa').value='';$('addMsg').textContent='';refreshPreviews() }
+function switchAddType(){const t=$('addType').value;$('wordFields').classList.toggle('hidden',t!=='zh-word');$('charFields').classList.toggle('hidden',t!=='zh-char');$('confFields').classList.toggle('hidden',t!=='zh-confuse');$('enFields').classList.toggle('hidden',t!=='en');$('addMsg').textContent='';refreshPreviews() }
 $('addType').onchange=switchAddType;
 function parseRuleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {char:(p[0]||'').trim(),rule:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.char&&x.rule)}
 function parseExampleLines(s){return splitLines(s).map(line=>{const p=line.split('|');return {prompt:(p[0]||'').trim().replace(/_{2,}/g,'___'),answer:(p.slice(1).join('|')||'').trim()}}).filter(x=>x.prompt&&x.answer)}
 function refreshPreviews(){
+ const wt=$('wordText').value.trim(),wp=$('wordPinyin').value.trim(),wm=$('wordMeaning').value.trim();$('wordPreview').innerHTML=wt&&wp&&wm?'<b>出题预览：</b><br>拼音：'+esc(wp)+'<br>解释：'+esc(wm)+'<br><b>正确答案：</b>'+esc(wt):'填写词语、拼音和解释后，这里显示出题预览。';
  const c=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);if(c&&words.length){const valid=words.filter(w=>w.includes(c));$('charPreview').innerHTML='<b>出题预览（拼音提示＋挖空）：</b><br>'+valid.map(w=>{const n=words.indexOf(w);return esc(pinyins[n]||'（待补拼音）')+'：'+esc(w.replace(c,'___'))}).join('　　')}else if(c&&!words.length){$('charPreview').innerHTML='<b>出题预览（根据拼音默写单字）：</b><br>'+esc(pinyins[0]||'（请填写目标字拼音）')+'：___'}else{$('charPreview').textContent='先填写一个目标汉字；关联词语可以留空。填写拼音后可预览出题方式。'}
  const chars=parseChars($('confChars').value),rules=parseRuleLines($('confRules').value),examples=parseExampleLines($('confExamples').value);let preview='';if(chars.length&&examples.length){preview='<b>自动组题预览：</b><br>'+examples.slice(0,5).map(x=>esc(x.prompt)+' <span class="tag">答案：'+esc(x.answer)+'</span>').join('<br>')+'<br><br><b>规则：</b><br>'+rules.map(x=>esc(x.char)+'：'+esc(x.rule)).join('<br>')}else preview='填写混淆字、每个字的用法规则和练习句子后，这里显示预览。';$('confPreview').innerHTML=preview;
- const ea=splitLines($('enAnswers').value),eh=splitLines($('enHints').value);$('enPreview').innerHTML=ea.length&&eh.length?'<b>练习预览（只显示中文提示）：</b><br>'+ea.slice(0,Math.min(ea.length,eh.length,5)).map((a,i)=>esc(eh[i])+' <span class="tag">正确答案：'+esc(a)+'</span>').join('<br>'):'填写英文正确答案和逐行对应的中文提示。';
+ const ea=splitLines($('enAnswers').value),eh=splitLines($('enHints').value),es=splitOptionalLines($('enSyllables').value),ei=splitOptionalLines($('enIpa').value);$('enPreview').innerHTML=ea.length&&eh.length?'<b>练习预览（只显示中文提示）：</b><br>'+ea.slice(0,Math.min(ea.length,eh.length,5)).map((a,i)=>esc(eh[i])+' <span class="tag">正确答案：'+esc(a)+'</span><div class="field-help">'+esc(es[i]||getEnglishPronunciation({text:a}).syllables)+' · '+esc(ei[i]||getEnglishPronunciation({text:a}).ipa)+'</div>').join('<br>'):'填写英文正确答案和逐行对应的中文提示。';
 }
-['charText','related','relatedPinyin','confChars','confRules','confExamples','enAnswers','enHints'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
+['wordText','wordPinyin','wordMeaning','charText','related','relatedPinyin','confChars','confRules','confExamples','enAnswers','enHints','enSyllables','enIpa'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
+// 英式英语发音资料：常见词提供离线内置条目；其他词可通过录入或批量导入维护。
+const EN_PRONUNCIATION={
+ 'convenient':{syllables:'con-ve-nient',ipa:'/kənˈviːniənt/'},
+ 'cliff':{syllables:'cliff',ipa:'/klɪf/'},
+ 'because':{syllables:'be-cause',ipa:'/bɪˈkɒz/'},
+ 'look after':{syllables:'look af-ter',ipa:'/lʊk ˈɑːftə/'},
+ 'important':{syllables:'im-por-tant',ipa:'/ɪmˈpɔːtənt/'},
+ 'different':{syllables:'dif-fer-ent',ipa:'/ˈdɪfrənt/'},
+ 'interested':{syllables:'in-ter-est-ed',ipa:'/ˈɪntrəstɪd/'},
+ 'beautiful':{syllables:'beau-ti-ful',ipa:'/ˈbjuːtɪfəl/'},
+ 'comfortable':{syllables:'com-fort-a-ble',ipa:'/ˈkʌmftəbəl/'},
+ 'environment':{syllables:'en-vi-ron-ment',ipa:'/ɪnˈvaɪrənmənt/'},
+ 'necessary':{syllables:'nec-es-sar-y',ipa:'/ˈnesəsəri/'},
+ 'separate':{syllables:'sep-a-rate',ipa:'/ˈsepərət/'},
+ 'business':{syllables:'busi-ness',ipa:'/ˈbɪznəs/'},
+ 'education':{syllables:'ed-u-ca-tion',ipa:'/ˌedʒuˈkeɪʃən/'},
+ 'develop':{syllables:'de-vel-op',ipa:'/dɪˈveləp/'},
+ 'language':{syllables:'lan-guage',ipa:'/ˈlæŋɡwɪdʒ/'},
+ 'through':{syllables:'through',ipa:'/θruː/'},
+ 'thought':{syllables:'thought',ipa:'/θɔːt/'},
+ 'enough':{syllables:'e-nough',ipa:'/ɪˈnʌf/'},
+ 'although':{syllables:'al-though',ipa:'/ɔːlˈðəʊ/'},
+ 'answer':{syllables:'an-swer',ipa:'/ˈɑːnsə/'},
+ 'knowledge':{syllables:'knowl-edge',ipa:'/ˈnɒlɪdʒ/'},
+ 'library':{syllables:'li-brar-y',ipa:'/ˈlaɪbrəri/'},
+ 'science':{syllables:'sci-ence',ipa:'/ˈsaɪəns/'},
+ 'wednesday':{syllables:'Wednes-day',ipa:'/ˈwenzdeɪ/'},
+ 'february':{syllables:'Feb-ru-ar-y',ipa:'/ˈfebruəri/'},
+ 'vegetable':{syllables:'veg-e-ta-ble',ipa:'/ˈvedʒtəbəl/'},
+ 'chocolate':{syllables:'choc-o-late',ipa:'/ˈtʃɒklət/'},
+ 'family':{syllables:'fam-i-ly',ipa:'/ˈfæməli/'},
+ 'interesting':{syllables:'in-ter-est-ing',ipa:'/ˈɪntrəstɪŋ/'},
+ 'usually':{syllables:'u-su-al-ly',ipa:'/ˈjuːʒuəli/'},
+ 'actually':{syllables:'ac-tu-al-ly',ipa:'/ˈæktʃuəli/'},
+ 'probably':{syllables:'prob-a-bly',ipa:'/ˈprɒbəbli/'},
+ 'special':{syllables:'spe-cial',ipa:'/ˈspeʃəl/'},
+ 'machine':{syllables:'ma-chine',ipa:'/məˈʃiːn/'},
+ 'natural':{syllables:'nat-u-ral',ipa:'/ˈnætʃrəl/'},
+ 'remember':{syllables:'re-mem-ber',ipa:'/rɪˈmembə/'},
+ 'receive':{syllables:'re-ceive',ipa:'/rɪˈsiːv/'},
+ 'believe':{syllables:'be-lieve',ipa:'/bɪˈliːv/'},
+ 'friend':{syllables:'friend',ipa:'/frend/'},
+ 'people':{syllables:'peo-ple',ipa:'/ˈpiːpəl/'},
+ 'children':{syllables:'chil-dren',ipa:'/ˈtʃɪldrən/'},
+ 'country':{syllables:'coun-try',ipa:'/ˈkʌntri/'}
+};
+function heuristicSyllables(word){
+ const w=String(word||'').trim();if(!w||/[^a-z'-]/i.test(w))return w;
+ const lower=w.toLowerCase();if(lower.length<=3||!/[aeiouy]/i.test(lower))return w;
+ const nuclei=[...lower.matchAll(/[aeiouy]+/g)];if(nuclei.length<=1)return w;
+ const cuts=[];
+ for(let n=0;n<nuclei.length-1;n++){
+  const left=nuclei[n].index+nuclei[n][0].length,right=nuclei[n+1].index,cluster=lower.slice(left,right);
+  let cut=right;
+  if(cluster.length===1)cut=left;
+  else if(cluster.length>=2)cut=right-1;
+  if(cut>0&&cut<w.length&&!cuts.includes(cut))cuts.push(cut);
+ }
+ let out='',last=0;for(const c of cuts.sort((a,b)=>a-b)){if(c>last){out+=w.slice(last,c)+'-';last=c}}out+=w.slice(last);return out;
+}
+function getEnglishPronunciation(item){
+ const text=String(item?.text||'').trim(),key=text.toLowerCase().replace(/\s+/g,' '),builtin=EN_PRONUNCIATION[key];
+ if(builtin)return {syllables:item?.syllables||builtin.syllables,ipa:item?.ipa||builtin.ipa,source:'dictionary'};
+ const syllables=item?.syllables||text.split(/(\s+)/).map(part=>/^\s+$/.test(part)?part:(EN_PRONUNCIATION[part.toLowerCase()]?.syllables||heuristicSyllables(part))).join('');
+ return {syllables,ipa:item?.ipa||'音标待补充',source:item?.syllables||item?.ipa?'custom':'estimated'};
+}
+window.speakEnglish=id=>{
+ const item=db.items.find(x=>x.id===id);if(!item||item.type!=='en')return;
+ if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){alert('当前浏览器不支持语音朗读，请使用iPhone或iPad上的Safari。');return}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(item.text);utterance.lang='en-GB';utterance.rate=0.88;utterance.pitch=1;
+ const voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+ const british=voices.find(v=>/^en[-_]GB$/i.test(v.lang))||voices.find(v=>/^en[-_]GB\b/i.test(v.lang));if(british)utterance.voice=british;
+ window.speechSynthesis.speak(utterance);
+};
+function englishAnswerHtml(q){
+ const item=db.items.find(x=>x.id===q.id);if(!item)return `<div class="answer">正确答案：<strong>${esc(q.answer)}</strong></div>`;
+ const p=getEnglishPronunciation(item),syllableNote=p.source==='estimated'?'（程序估算，建议核对）':'';
+ return `<div class="answer english-answer"><div><span class="muted">完整单词：</span><strong class="english-full">${esc(item.text)}</strong></div><div class="english-detail"><span class="muted">自然拼读/音节拆分：</span><strong>${esc(p.syllables||item.text)}</strong> ${syllableNote}</div><div class="english-detail"><span class="muted">英式音标：</span><strong>${esc(p.ipa)}</strong></div><button type="button" class="speak-btn" onclick="speakEnglish('${esc(item.id)}')">🔊 英式英语朗读</button></div>`;
+}
+
 function itemKey(type,text){const value=String(text).trim();return type==='zh-confuse'?type+':'+parseChars(value).slice().sort().join(''):type+':'+value.toLocaleLowerCase()}
-function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char'){if(!(data.related||[]).length){old.related=[];old.relatedPinyin=[];old.charPinyin=data.charPinyin||'';}else{const merged=[...(old.related||[])];const mp=[...(old.relatedPinyin||[])];(data.related||[]).forEach((w,n)=>{const at=merged.indexOf(w);if(at<0){merged.push(w);mp.push((data.relatedPinyin||[])[n]||'')}else if((data.relatedPinyin||[])[n])mp[at]=(data.relatedPinyin||[])[n]});old.related=merged;old.relatedPinyin=mp;old.charPinyin='';}}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
+function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char'){if(!(data.related||[]).length){old.related=[];old.relatedPinyin=[];old.charPinyin=data.charPinyin||'';}else{const merged=[...(old.related||[])];const mp=[...(old.relatedPinyin||[])];(data.related||[]).forEach((w,n)=>{const at=merged.indexOf(w);if(at<0){merged.push(w);mp.push((data.relatedPinyin||[])[n]||'')}else if((data.relatedPinyin||[])[n])mp[at]=(data.relatedPinyin||[])[n]});old.related=merged;old.relatedPinyin=mp;old.charPinyin='';}}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning;}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
 $('saveAdd').onclick=()=>{
  const type=$('addType').value;let count=0,updated=0;
- if(type==='zh-char'){
+ if(type==='zh-word'){
+  const word=$('wordText').value.trim(),pinyin=$('wordPinyin').value.trim(),meaning=$('wordMeaning').value.trim();
+  if(!word||!pinyin||!meaning){$('addMsg').textContent='请填写目标词语、拼音和词语解释。';return}
+  const result=addItem({type,text:word,pinyin,meaning});result==='updated'?updated++:count++;
+ }else if(type==='zh-char'){
   const ch=$('charText').value.trim(),words=splitWords($('related').value),pinyins=splitLines($('relatedPinyin').value);
   if(Array.from(ch).length!==1){$('addMsg').textContent='请一次录入一个汉字，例如：示。';return}
   if(words.some(w=>!w.includes(ch))){$('addMsg').textContent=`每个关联词语都必须包含目标字「${ch}」。`;return}
@@ -197,10 +297,12 @@ $('saveAdd').onclick=()=>{
   const missingExamples=chars.filter(c=>!examples.some(x=>x.answer===c));if(missingExamples.length){$('addMsg').textContent='每个混淆字至少需要一条例句，缺少：'+missingExamples.join('、');return}
   const text=chars.join('/');const result=addItem({type,text,rules,examples});result==='updated'?updated++:count++;
  }else{
-  const answers=splitLines($('enAnswers').value),hints=splitLines($('enHints').value);
+  const answers=splitLines($('enAnswers').value),hints=splitLines($('enHints').value),syllables=splitOptionalLines($('enSyllables').value),ipas=splitOptionalLines($('enIpa').value);
   if(!answers.length){$('addMsg').textContent='请填写英文正确答案。';return}
   if(answers.length!==hints.length){$('addMsg').textContent=`英文答案有${answers.length}行，中文提示有${hints.length}行，请逐行对应并保持行数一致。`;return}
-  for(let i=0;i<answers.length;i++){const answer=answers[i],hintText=hints[i];if(!hintText){$('addMsg').textContent=`第${i+1}行缺少中文提示。`;return}const result=addItem({type:'en',text:answer,translation:hintText});result==='updated'?updated++:count++}
+  if(syllables.length&&syllables.length!==answers.length){$('addMsg').textContent=`音节拆分有${syllables.length}行，英文答案有${answers.length}行，请逐行对应；不填写时可整栏留空。`;return}
+  if(ipas.length&&ipas.length!==answers.length){$('addMsg').textContent=`音标有${ipas.length}行，英文答案有${answers.length}行，请逐行对应；不填写时可整栏留空。`;return}
+  for(let i=0;i<answers.length;i++){const answer=answers[i],hintText=hints[i];if(!hintText){$('addMsg').textContent=`第${i+1}行缺少中文提示。`;return}const result=addItem({type:'en',text:answer,translation:hintText,syllables:syllables[i]||'',ipa:ipas[i]||''});result==='updated'?updated++:count++}
  }
  save();const successMessage=`✓ 已保存：新增${count}项，更新${updated}项。输入框已清空，可以继续录入。`;resetAddFields();$('addMsg').textContent=successMessage;renderHome();
 };
@@ -208,9 +310,10 @@ function chooseCharWords(i){const words=(i.related||[]).filter(w=>w.includes(i.t
 function chooseConfExamples(i){const chars=parseChars(i.text),all=i.examples||[];return chars.map((c,idx)=>{const list=all.filter(x=>x.answer===c);if(!list.length)return null;return list[((i.seen||0)+idx)%list.length]}).filter(Boolean)}
 function makeQuestion(i){let prompt='',answer='';
  if(i.type==='en'){prompt='中文提示：'+(i.translation||'（缺少中文提示，请到错题库修正）')+'\n请默写对应英文。';answer=i.text}
+ else if(i.type==='zh-word'){prompt='拼音：'+(i.pinyin||'（缺少拼音）')+'\n解释：'+(i.meaning||'（缺少词语解释）')+'\n请写出对应词语：___';answer=i.text}
  else if(i.type==='zh-char'){const words=chooseCharWords(i);if(words.length){prompt='请根据拼音提示写出词语中缺少的汉字：\n'+words.map(x=>`${x.pinyin||'（待补拼音）'}：${x.word.replace(i.text,'___')}`).join('　　');answer=words.map(()=>i.text).join('　　')}else{const py=i.charPinyin||(i.relatedPinyin||[])[0]||'（待补拼音）';prompt='请根据拼音写出汉字：\n'+py;answer=i.text}}
  else {const ex=chooseConfExamples(i);prompt=ex.length?'请根据语境填写正确的字：\n'+ex.map((x,n)=>`${n+1}. ${x.prompt}`).join('\n'):'请先为该混淆字组补充例句。';answer=ex.map((x,n)=>`${n+1}. ${x.answer}`).join('\n')}
- return {id:i.id,prompt,answer,result:null};
+ return {id:i.id,prompt,answer,result:null,initialResult:i.pendingCorrection===true?false:null,finalized:false};
 }
 function buildGroups(items,maxGroups=3){const groups=[];for(let n=0;n<Math.min(maxGroups,Math.ceil(items.length/5));n++){const part=items.slice(n*5,(n+1)*5);if(part.length)groups.push(part.map(item=>({item,q:makeQuestion(item)})))}return groups}
 
@@ -219,39 +322,65 @@ $('startBtn').onclick=()=>{const all=selectedCandidates();if(!all.length)return;
 function nextGroup(){if(!session)return;if(elapsed()>=durationSeconds()||!session.queue.length){endSession();return}let selected=[];while(session.queue.length&&selected.length<5){const id=session.queue.shift(),item=db.items.find(i=>i.id===id);if(!item)continue;selected.push(makeQuestion(item))}if(!selected.length){endSession();return}session.group=selected;session.round=0;session.groupNum++;session.phase='write';renderSession()}
 function renderSession(){if(!session)return;const s=session,time=elapsed();let h=`<div class="row between"><h2>第 ${s.groupNum} 组 · 第 ${s.round+1} 轮</h2><span class="pill sessionTime">${fmt(time)} / ${fmt(durationSeconds())}</span></div>`;if(time>=durationSeconds()-120)h+='<p class="note">⏰ 接近设定时长。完成当前轮次后即可结束，不再开启下一组。</p>';
  if(s.phase==='write'){h+='<p class="note">请在纸上按题号默写。此时不显示正确答案；写完后再查看答案并批改。</p>';s.group.forEach((q,n)=>h+=`<div class="question"><strong>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</strong></div>`);h+='<div class="actions"><button class="primary" onclick="beginGrade()">写完了 · 查看答案并批改</button><button onclick="endSession()">结束今日训练</button></div>'}
- else if(s.phase==='grade'){h+='<p class="note">对照纸上答案逐题核对。每道题都标记正确或错误后，提交本轮结果。</p>';s.group.forEach((q,n)=>h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b><div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div><div class="actions"><button class="${q.result===true?'good':''}" onclick="mark(${n},true)">✓ 正确</button><button class="${q.result===false?'bad':''}" onclick="mark(${n},false)">✕ 错误</button></div></div>`);h+='<button class="primary" style="width:100%" onclick="submitGrade()">提交本轮批改</button>'}
- else if(s.phase==='study'){h+='<p class="note">只学习本轮错误项。先观察规则和字形/拼写，再遮住答案尝试回忆。</p>';s.group.forEach((q,n)=>{const i=db.items.find(x=>x.id===q.id);h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b><div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div><p class="note">${esc(hint(i))}</p></div>`});h+='<div class="actions"><button class="primary" onclick="retry()">记住了 · 重测错误项</button><button onclick="finishGroup()">暂时结束本组</button></div>'}
- else if(s.phase==='between'){h+=`<p>本组完成。${time>=durationSeconds()?'已达到设定时长，可以结束今日训练。':'可以继续下一组。'}</p><div class="actions"><button class="primary" onclick="nextGroup()" ${time>=durationSeconds()?'disabled':''}>下一组</button><button onclick="endSession()">结束今日训练</button></div>`}
+ else if(s.phase==='grade'){h+='<p class="note">对照纸上答案逐题核对。每道题都标记正确或错误后，提交本轮结果。</p>';s.group.forEach((q,n)=>{const answerHtml=db.items.find(i=>i.id===q.id)?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<div class="actions"><button class="${q.result===true?'good':''}" onclick="mark(${n},true)">✓ 正确</button><button class="${q.result===false?'bad':''}" onclick="mark(${n},false)">✕ 错误</button></div></div>`});h+='<button class="primary" style="width:100%" onclick="submitGrade()">提交本轮批改</button>'}
+ else if(s.phase==='study'){h+='<p class="note">只学习本轮错误项。先观察规则和字形/拼写，再遮住答案尝试回忆。</p>';s.group.forEach((q,n)=>{const i=db.items.find(x=>x.id===q.id);const answerHtml=i?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<p class="note">${esc(hint(i))}</p></div>`});h+='<div class="actions"><button class="primary" onclick="retry()">记住了 · 重测错误项</button><button onclick="finishGroup()">暂时结束本组</button></div>'}
+ else if(s.phase==='between'){const pending=s.group.filter(q=>!q.finalized).length;h+=pending?`<p>本组还有${pending}项未完成纠错，尚未进入复习周期。它们会保留在错题库，后续训练时继续出现。</p>`:`<p>本组已完成。`;h+=`${time>=durationSeconds()?'已达到设定时长，可以结束今日训练。':'可以继续下一组。'}</p><div class="actions"><button class="primary" onclick="nextGroup()" ${time>=durationSeconds()?'disabled':''}>下一组</button><button onclick="endSession()">结束今日训练</button></div>`}
  $('session').innerHTML=h;$('session').classList.remove('hidden')}
-function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-confuse'){const rules=(i.rules||[]).map(r=>r.char+'：'+r.rule).join('；');return rules||'观察句子语境，比较混淆字的用法。'}if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
+function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-word')return '先根据拼音读出词语，再结合解释回忆完整词形；注意不要只写同音或近义词。';if(i.type==='zh-confuse'){const rules=(i.rules||[]).map(r=>r.char+'：'+r.rule).join('；');return rules||'观察句子语境，比较混淆字的用法。'}if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
 window.beginGrade=()=>{session.phase='grade';renderSession()};window.mark=(n,v)=>{session.group[n].result=v;renderSession()};
-function updateLongTerm(q){
+function updateLongTerm(q,blindCorrect=q.result===true){
  const i=db.items.find(x=>x.id===q.id);if(!i)return;
- const ok=q.result===true;i.seen=(i.seen||0)+1;i.fail=(i.fail||0)+(ok?0:1);
+ const ok=blindCorrect===true;i.seen=(i.seen||0)+1;i.fail=(i.fail||0)+(ok?0:1);
  const gaps=[1,2,4,7,14,30,60];
  if(ok){i.level=Math.min(6,(i.level||0)+1);i.next=dateAt(gaps[i.level]);}
  else{i.level=0;i.next=dateAt(1);}
- i.lastBlindResult=ok?'correct':'wrong';i.lastPracticed=dateAt();
+ i.lastBlindResult=ok?'correct':'wrong';i.lastPracticed=dateAt();i.pendingCorrection=false;
  db.history.unshift({date:new Date().toISOString(),text:i.text,type:i.type,correct:ok,level:i.level,next:i.next});save()
 }
-window.submitGrade=()=>{const s=session;if(s.group.some(q=>q.result===null)){alert('请先标记全部题目的正确或错误。');return}if(s.round===0)s.group.forEach(updateLongTerm);const wrong=s.group.filter(q=>!q.result);if(!wrong.length)s.phase='between';else if(s.round>=2){s.group=wrong;s.phase='between'}else{s.group=wrong.map(q=>({...q,result:null}));s.phase='study'}renderSession();renderHome()};
+function finalizeQuestion(q){
+ if(q.finalized)return;
+ // A wrong first blind-test answer is finalized only after a later correct attempt.
+ const firstResult=q.initialResult===true;
+ updateLongTerm(q,firstResult);
+ q.finalized=true;
+}
+function markPendingCorrection(q){
+ const i=db.items.find(x=>x.id===q.id);if(!i)return;
+ i.pendingCorrection=true;save();
+}
+window.submitGrade=()=>{
+ const s=session;if(s.group.some(q=>q.result===null)){alert('请先标记全部题目的正确或错误。');return}
+ s.group.forEach(q=>{
+  if(q.initialResult===null||q.initialResult===undefined)q.initialResult=q.result;
+  if(q.result===true&&!q.finalized)finalizeQuestion(q);
+  else if(q.result===false&&!q.finalized)markPendingCorrection(q);
+ });
+ const wrong=s.group.filter(q=>q.result===false&&!q.finalized);
+ if(!wrong.length)s.phase='between';
+ else if(s.round>=2){s.group=wrong;s.phase='between';}
+ else{s.group=wrong.map(q=>({...q,result:null}));s.phase='study';}
+ renderSession();renderHome()
+};
 window.retry=()=>{session.round++;session.group.forEach(q=>q.result=null);session.phase='write';renderSession()};window.finishGroup=()=>{session.phase='between';renderSession()};
-window.endSession=()=>{clearInterval(tick);if(session){const left=session.queue.length;alert(`今日训练结束，用时 ${fmt(elapsed())}。${left?'还有 '+left+' 个项目未开始，仍保留在复习库。':''}`)}session=null;$('session').classList.add('hidden');$('timer').textContent='00:00';renderHome()};
+window.endSession=()=>{clearInterval(tick);if(session){if(session.phase==='grade'){session.group.forEach(q=>{if(q.finalized||q.result===null)return;if(q.initialResult===null||q.initialResult===undefined)q.initialResult=q.result;if(q.result===true)finalizeQuestion(q);else markPendingCorrection(q)})}const left=session.queue.length,pending=session.group.filter(q=>!q.finalized).length;alert(`今日训练结束，用时 ${fmt(elapsed())}。${pending?'当前组有 '+pending+' 项尚未完成批改或纠错，不会进入复习周期，会保留在错题库中等待下次练习。':''}${left?'还有 '+left+' 个项目未开始，仍保留在复习库。':''}`)}session=null;$('session').classList.add('hidden');$('timer').textContent='00:00';renderHome()};
 function createPrintHtml(){
  const arr=selectedCandidates(),maxGroups=Math.ceil(arr.length/5),groups=buildGroups(arr,maxGroups);
- let html=`<div class="sheet"><h2>${mode==='zh'?'中文':'英文'}默写练习</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　计划：${groups.length}组 / ${groups.reduce((n,g)=>n+g.length,0)}项</p>`;
+ if(mode==='en'){
+  let html=`<div class="sheet"><p class="print-meta">日期：${dateAt()}</p>`;
+  groups.forEach(group=>{
+   html+='<table class="en-print-table"><tbody>';
+   group.forEach(entry=>{html+=`<tr><td>${esc(entry.item.translation||'')}</td><td><span class="en-write-line"></span></td></tr>`});
+   html+='</tbody></table>';
+  });
+  html+='</div>';return {html,groups};
+ }
+ let html=`<div class="sheet"><h2>中文默写练习</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　计划：${groups.length}组 / ${groups.reduce((n,g)=>n+g.length,0)}项</p>`;
  groups.forEach((group,n)=>{
   html+=`<div class="print-group"><div class="print-group-title">第 ${n+1} 组（${group.length}项）</div>`;
-  if(mode==='en'){
-   html+='<table class="en-print-table"><thead><tr><th>中文提示</th><th>英文默写</th></tr></thead><tbody>';
-   group.forEach((entry,j)=>{html+=`<tr><td>${j+1}. ${esc(entry.item.translation||'（缺少中文提示）')}</td><td><span class="en-write-line"></span></td></tr>`});
-   html+='</tbody></table>';
-  }else{
-   group.forEach((entry,j)=>{
-    const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
-    html+=`<div class="print-q"><strong>${j+1}. ${lines.join('<br>')}</strong></div>`;
-   });
-  }
+  group.forEach((entry,j)=>{
+   const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
+   html+=`<div class="print-q"><strong>${j+1}. ${lines.join('<br>')}</strong></div>`;
+  });
   html+='<div class="print-foot">本组完成后再核对答案。</div></div>';
  });
  html+='</div>';return {html,groups}
@@ -269,70 +398,81 @@ $('previewPrintBtn').onclick=openPrintPreview;
 $('previewBackBtn').onclick=closePrintPreview;
 $('previewDoPrintBtn').onclick=doPrint;
 
-function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-confuse'?'用户自定义混淆字组':'中文单字';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${extra}<div class="note">${kind} · L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
+function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.type==='zh-word'?`${i.text} — ${i.meaning||'缺少词语解释'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-word'?'中文词语默写':i.type==='zh-confuse'?'用户自定义混淆字':'中文单字';const wordExtra=i.type==='zh-word'?`<div class="field-help">${esc(i.pinyin||'待补拼音')} · ${esc(i.meaning||'待补解释')}</div>`:'';const extra=i.type==='zh-char'?`<div class="field-help">${(i.related||[]).length?(i.related||[]).map((w,n)=>esc((i.relatedPinyin||[])[n]||'待补拼音')+'：'+esc(w)).join('；'):'拼音默写：'+esc(i.charPinyin||(i.relatedPinyin||[])[0]||'待补拼音')}</div>`:i.type==='en'?`<div class="field-help">音节：${esc(getEnglishPronunciation(i).syllables)} · 英式音标：${esc(getEnglishPronunciation(i).ipa)}</div>`:'';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b>${wordExtra}${extra}<div class="note">${kind} · ${i.pendingCorrection?'待完成纠错 · 不计入复习周期':`L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}`}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
 // 批量内容导入：只新增/更新错题内容，不覆盖学习历史和复习进度。
-const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:1,items:[]};
-const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:1,items:[
- {type:'zh-char',text:'示',related:['示范','表示','提示'],pinyin:['shì fàn','biǎo shì','tí shì']},
- {type:'zh-char',text:'释',related:[],pinyin:'shì'},
+const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:2,items:[]};
+const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:2,items:[
+ {type:'zh-word',text:'悬崖',pinyin:'xuán yá',meaning:'高而陡的山崖'},
+ {type:'zh-word',text:'示范',pinyin:'shì fàn',meaning:'做出榜样供别人学习'},
  {type:'zh-confuse',text:'的/得/地',rules:[{char:'的',rule:'用于修饰名词，表示性质或所属。'},{char:'得',rule:'放在动词或形容词后，引出程度或结果补充。'},{char:'地',rule:'放在修饰语后面，修饰后面的动作。'}],examples:[{prompt:'他吃___很开心',answer:'得'},{prompt:'跑___很快',answer:'得'},{prompt:'美丽___花朵',answer:'的'},{prompt:'蓝色___天空',answer:'的'},{prompt:'认真___学习',answer:'地'},{prompt:'慢慢___走过来',answer:'地'}]},
- {type:'en',text:'cliff',translation:'悬崖'},
- {type:'en',text:'because',translation:'因为'},
- {type:'en',text:'look after',translation:'照顾'}
+ {type:'en',text:'cliff',translation:'悬崖',syllables:'cliff',ipa:'/klɪf/'},
+ {type:'en',text:'because',translation:'因为',syllables:'be-cause',ipa:'/bɪˈkɒz/'},
+ {type:'en',text:'convenient',translation:'方便的',syllables:'con-ve-nient',ipa:'/kənˈviːniənt/'},
+ {type:'en',text:'look after',translation:'照顾',syllables:'look af-ter',ipa:'/lʊk ˈɑːftə/'}
 ]};
-const AI_IMPORT_PROMPT=`记忆小助手 V1.7｜批量词库生成说明
+const AI_IMPORT_PROMPT=`记忆小助手 V1.9｜批量词库生成说明
 
-请只根据我提供的错题清单整理词库，不要自行增加孩子没有学过或没有写错的项目。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
+任务：把我提供的孩子错题整理成记忆小助手可导入的JSON。只整理我明确提供的错误项目，不要自行添加未提供的词语、混淆字或英文内容。最终只输出一个标准JSON对象，不要Markdown代码围栏、标题或解释。
 
 顶层结构：
 {
   "format": "memory-helper-bulk-import",
-  "version": 1,
+  "version": 2,
   "items": []
 }
 
-支持三种项目：
+中文题库有两种主要类型，必须按内容选择正确类型：
 
-1）中文单字（type固定为"zh-char"）
-- text：一个汉字。
-- related：可选数组。填写时，每个词语必须包含目标字，且目标字在词语中只出现一次。
-- pinyin：
-  - related有内容时，pinyin必须是数组，与related逐行对应，填写每个完整词语的标准拼音；
-  - related为空或省略时，pinyin必须是一个字符串，只填写目标汉字在本次学习语境中的读音。
-- 不得为了满足字段要求而编造关联词语。
+1）中文词语默写（type固定为"zh-word"）
+适用于：孩子不会写一个完整词语，需要根据拼音和词语解释写出完整词语。
+字段：
+- text：完整中文词语，是唯一正确答案。
+- pinyin：该词语的标准拼音，必须包含正确声调，例如"xuán yá"。
+- meaning：简洁、准确的词语解释，作为默写提示。
+练习时App显示拼音和解释，孩子写出text。不要把text写进提示字段，不要把解释当成答案。
+示例：
+{"type":"zh-word","text":"悬崖","pinyin":"xuán yá","meaning":"高而陡的山崖"}
 
-有关联词语的示例：
-{"type":"zh-char","text":"示","related":["示范","表示","提示"],"pinyin":["shì fàn","biǎo shì","tí shì"]}
-
-没有关联词语、只按拼音默写的示例：
-{"type":"zh-char","text":"释","related":[],"pinyin":"shì"}
-
-2）中文混淆字组（type固定为"zh-confuse"）
-- text：用户提供的2至5个混淆汉字，用斜杠分隔，不得擅自增删。
-- rules：数组，每个混淆字恰好一条规则，字段为char和rule。
-- examples：数组，每条包含prompt和answer。prompt必须且只能包含一个连续的"___"，answer必须是text中的一个字。
-- 句子必须自然、语义清楚、答案唯一；不得为了凑数量编造不确定例句。
-
+2）中文易混淆单字（type固定为"zh-confuse"）
+适用于：孩子容易把两个或多个汉字混淆，需要放在词语或句子中，根据语境写出正确的单字。
+字段：
+- text：只使用用户提供的2至5个混淆汉字，以斜杠分隔，例如"的/得/地"。不得擅自增加、删除或替换汉字。
+- rules：数组，每个混淆字恰好一条规则，字段为char和rule；规则简明说明该字的用法差异。
+- examples：数组，每条包含prompt和answer。prompt必须且只能包含一个连续的"___"；answer必须是text中的一个字。
+出题句子可以是词语或完整句子，必须自然、语义明确、答案唯一。不能为了凑数量生成有歧义或不自然的句子。每个混淆字至少有一条例句，建议每个字准备2至3条例句。
 示例：
 {"type":"zh-confuse","text":"的/得/地","rules":[{"char":"的","rule":"用于修饰名词"},{"char":"得","rule":"用于补充程度或结果"},{"char":"地","rule":"用于修饰后面的动作"}],"examples":[{"prompt":"跑___很快","answer":"得"},{"prompt":"美丽___花朵","answer":"的"},{"prompt":"认真___学习","answer":"地"}]}
 
 3）英文单词或短语（type固定为"en"）
-- text：英文正确答案。
+适用于：看中文提示，默写英文；批改时需要显示英式英语音节拆分、IPA音标并支持英式朗读。
+字段：
+- text：英文正确答案，保留正确拼写。
 - translation：中文提示。
-- 练习方向固定为看中文、默写英文，两个字段不得颠倒。
-示例：{"type":"en","text":"cliff","translation":"悬崖"}
+- syllables：按自然拼读/音节划分的英文拼写分段，用连字符连接音节；短语中单词之间保留空格。例如 convenient 写为"con-ve-nient"，look after 写为"look af-ter"。不要简单按字母平均切分。
+- ipa：英式英语IPA音标，使用斜线包围，例如"/kənˈviːniənt/"。标注主重音，采用英式读音，不要误用美式音标。
+方向固定为中文提示→英文作答，绝不能颠倒。
+示例：{"type":"en","text":"convenient","translation":"方便的","syllables":"con-ve-nient","ipa":"/kənˈviːniənt/"}
+如果无法可靠确认音节或英式IPA，不要猜测；可以省略syllables或ipa字段，并在JSON外的待补充信息中列出（但如果用户要求最终只输出JSON，则省略不确定字段）。
 
-导入规则：同一type和同一text视为同一项目；重复项目只保留一项。不要输出程序不支持的字段。不要把学习等级、复习日期等运行数据写入items。
+兼容说明：旧版中文单字类型"zh-char"仍可导入，但新整理的中文内容优先使用zh-word（完整词语默写）或zh-confuse（易混淆字语境填空）。只有用户明确要求单个汉字按拼音默写时，才使用zh-char。
+旧式zh-char示例：
+{"type":"zh-char","text":"示","related":[],"pinyin":"shì"}
 
-输出前自检：
-□ JSON可直接被标准JSON解析器解析；顶层format、version、items正确。
-□ 每个项目type和必需字段齐全，没有重复项目。
-□ zh-char：text恰好一个汉字；related可为空；有related时每个词语包含目标字且pinyin数组逐行对应；无related时pinyin是非空字符串，代表目标字读音。
-□ zh-confuse：rules覆盖且只覆盖text中的每个字；每条prompt恰好一个___；answer属于混淆字组；句子自然且答案唯一。
-□ en：text是英文答案，translation是中文提示。
-□ 不含注释、尾逗号、Markdown围栏或JSON以外的内容。
+导入规则：同一type和同一text视为同一项目；重复项目只保留一项。不要输出程序不支持的字段。不要把学习等级、复习日期、错误次数、学习历史写入items。
+
+输出前必须逐项自检：
+□ 输出是可直接解析的标准JSON；顶层format必须为memory-helper-bulk-import，version为2，items为数组。
+□ 只使用zh-word、zh-confuse、en；只有明确要求单字拼音默写时才使用旧式zh-char。
+□ zh-word：text、pinyin、meaning三个字段均非空；text是完整词语；pinyin与text读音一致且声调正确；meaning解释的是text，简洁明确。
+□ zh-confuse：text中2至5个字且没有重复；rules对text中的每个字恰好各有一条规则，不多不少；examples每条恰好一个___，answer是混淆字组中的一个字；每个字至少有一条例句；句子自然且只有一个合理答案。
+□ en：text是英文正确答案，translation是中文提示；不得颠倒。syllables应按真实音节/自然拼读划分，连字符连接；ipa必须是英式英语IPA并用/ /包围。不得把拼写分段误当成音标。若不确定，不得编造。
+□ 不重复输出同一类型、同一答案的项目。
+□ JSON字符串中的引号正确转义；不含注释、尾逗号、Markdown围栏或JSON以外的内容。
+
+若原始材料不足以确定拼音、词义、混淆规则或唯一答案，不要猜测；将该项目列入“待补充信息”并先不要放入JSON。若用户要求最终只输出JSON，则跳过信息不足的项目，不要编造。
 
 最终只输出JSON对象。`;
+
 function downloadText(name,text,mime='application/json'){const blob=new Blob([text],{type:mime+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 $('templateBtn').onclick=()=>downloadText('记忆小助手_批量导入空白模板.json',JSON.stringify(BULK_TEMPLATE,null,2));
 $('exampleBtn').onclick=()=>downloadText('记忆小助手_批量导入填写示例.json',JSON.stringify(BULK_EXAMPLE,null,2));
@@ -340,8 +480,15 @@ $('promptBtn').onclick=()=>downloadText('记忆小助手_AI生成内容说明.tx
 function normalizeBulkEntry(raw,index){
  const row=index+1;if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error(`第${row}项不是对象`);
  const type=String(raw.type||'').trim(),text=String(raw.text??'').trim();
- if(!['zh-char','zh-confuse','en'].includes(type))throw Error(`第${row}项：type必须是zh-char、zh-confuse或en`);
+ if(!['zh-word','zh-char','zh-confuse','en'].includes(type))throw Error(`第${row}项：type必须是zh-word、zh-char、zh-confuse或en`);
  if(!text)throw Error(`第${row}项：text不能为空`);
+ if(type==='zh-word'){
+  const pinyin=String(raw.pinyin??'').trim(),meaning=String(raw.meaning??'').trim();
+  if(!pinyin)throw Error(`第${row}项：zh-word必须填写pinyin拼音`);
+  if(!meaning)throw Error(`第${row}项：zh-word必须填写meaning词语解释`);
+  if(!/[\u4e00-\u9fff]/.test(text))throw Error(`第${row}项：zh-word的text必须是中文词语`);
+  return {type,text,pinyin,meaning};
+ }
  if(type==='zh-char'){
   if(Array.from(text).length!==1)throw Error(`第${row}项：zh-char的text必须是一个汉字`);
   const related=Array.isArray(raw.related)?raw.related.map(x=>String(x).trim()).filter(Boolean):[];
@@ -367,8 +514,8 @@ function normalizeBulkEntry(raw,index){
   const missingExamples=chars.filter(c=>!examples.some(x=>x.answer===c));if(missingExamples.length)throw Error(`第${row}项：以下字缺少例句：${missingExamples.join('、')}`);
   return {type,text:chars.join('/'),rules,examples};
  }
- const translation=String(raw.translation??'').trim();if(!translation)throw Error(`第${row}项：英文项目必须填写translation中文提示`);
- return {type,text,translation};
+ const translation=String(raw.translation??'').trim(),syllables=String(raw.syllables??'').trim(),ipa=String(raw.ipa??'').trim();if(!translation)throw Error(`第${row}项：英文项目必须填写translation中文提示`);if(ipa&&!/^\/.+\/$/.test(ipa))throw Error(`第${row}项：ipa音标请使用英式IPA，并用斜线包围，例如 /kənˈviːniənt/`);
+ return {type,text,translation,syllables,ipa};
 }
 function findExisting(data){const key=itemKey(data.type,data.text);return db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key)}
 $('bulkFile').onchange=async e=>{
@@ -392,7 +539,7 @@ $('applyBulkBtn').onclick=()=>{
  if(!pendingBulk||!pendingBulk.items.length)return;
  if(!confirm(`确认导入吗？\n新增：${pendingBulk.added}项\n更新：${pendingBulk.updated}项\n原有学习记录和复习进度会保留。`))return;
  let added=0,updated=0;
- for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char'){old.related=data.related;old.relatedPinyin=data.relatedPinyin;old.charPinyin=data.charPinyin||'';}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
+ for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char'){old.related=data.related;old.relatedPinyin=data.relatedPinyin;old.charPinyin=data.charPinyin||'';}if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='zh-word'){old.pinyin=data.pinyin;old.meaning=data.meaning}if(data.type==='en'){old.translation=data.translation;if(data.syllables)old.syllables=data.syllables;if(data.ipa)old.ipa=data.ipa;}old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
  save();pendingBulk=null;$('bulkFile').value='';$('bulkPreview').textContent=`✓ 导入完成：新增${added}项，更新${updated}项。原有复习进度和学习历史已保留。`;$('applyBulkBtn').disabled=true;renderLibrary();renderHome();
 };
 $('filter').onchange=renderLibrary;window.removeItem=id=>{if(!confirm('确定删除此项目？'))return;db.items=db.items.filter(i=>i.id!==id);save();renderLibrary();renderHome()};
