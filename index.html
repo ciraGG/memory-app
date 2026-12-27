@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.3</title>
+<title>记忆小助手 V1.4</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -21,7 +21,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.3 · 纸笔盲测 · 手工批改 · 自动安排复习</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.4 · 批量导入 · 纸笔盲测 · 手工批改 · 自动安排复习</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
@@ -64,7 +64,24 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
  </div>
 </section>
 <section id="library" class="hidden">
- <div class="card"><h2>错题库</h2><div class="row"><select id="filter" style="max-width:155px"><option value="all">全部</option><option value="zh">中文</option><option value="en">英文</option></select><button id="exportBtn">导出备份</button><button id="importBtn">导入备份</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><div id="items"></div></div>
+ <div class="card">
+  <h2>批量导入 / 更新错题</h2>
+  <p class="note">可以先下载模板，再让AI或其他工具按模板整理内容，最后导入JSON文件。程序会按错题类型和内容匹配：不存在的新增，已存在的更新题目资料，并保留原有复习等级、学习记录和下次复习日期。导入不会删除错题库中的其他内容。</p>
+  <div class="actions">
+   <button id="templateBtn">下载空白模板</button>
+   <button id="exampleBtn">下载填写示例</button>
+   <button id="promptBtn">下载AI生成说明</button>
+  </div>
+  <label>选择批量导入文件（JSON）</label><input id="bulkFile" type="file" accept=".json,application/json">
+  <div id="bulkPreview" class="preview note">选择JSON文件后，系统会先检查格式并显示新增、更新和错误数量；确认后才会写入错题库。</div>
+  <button class="primary" id="applyBulkBtn" style="width:100%;margin-top:10px" disabled>确认导入 / 更新</button>
+ </div>
+ <div class="card">
+  <div class="row between"><h2>错题库</h2><select id="filter" style="max-width:125px"><option value="all">全部</option><option value="zh">中文</option><option value="en">英文</option></select></div>
+  <div class="row"><button id="exportBtn">导出完整备份</button><button id="importBtn">恢复完整备份</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  <p class="field-help">「批量导入 / 更新」只处理错题内容，不覆盖学习历史；「恢复完整备份」会替换当前全部数据，请谨慎使用。</p>
+  <div id="items"></div>
+ </div>
 </section>
 <section id="records" class="hidden">
  <div id="locked" class="card"><h2>学习记录保护</h2><p class="note">首次进入请设置4～6位数字密码。此密码仅用于防止随意查看，不是强安全措施。</p><input type="password" inputmode="numeric" id="pin" placeholder="输入密码"><button class="primary" id="unlock" style="margin-top:10px">进入记录</button><p id="pinMsg" class="note"></p></div>
@@ -75,7 +92,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 <script>
 'use strict';
 const KEY='memory_helper_v1';
-let db=loadDB(),mode='zh',session=null,tick=null,unlocked=false;
+let db=loadDB(),mode='zh',session=null,tick=null,unlocked=false,pendingBulk=null;
 const $=id=>document.getElementById(id);
 function emptyDB(){return {items:[],history:[],pin:null}}
 function loadDB(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||!Array.isArray(v.items))return emptyDB();if(!Array.isArray(v.history))v.history=[];if(!('pin'in v))v.pin=null;return v}catch{return emptyDB()}}
@@ -104,7 +121,7 @@ function refreshPreviews(){
  const ea=splitLines($('enAnswers').value),eh=splitLines($('enHints').value);$('enPreview').innerHTML=ea.length&&eh.length?'<b>练习预览（只显示中文提示）：</b><br>'+ea.slice(0,Math.min(ea.length,eh.length,5)).map((a,i)=>esc(eh[i])+' <span class="tag">正确答案：'+esc(a)+'</span>').join('<br>'):'填写英文正确答案和逐行对应的中文提示。';
 }
 ['charText','related','confChars','confRules','confExamples','enAnswers','enHints'].forEach(id=>$(id).addEventListener('input',refreshPreviews));
-function itemKey(type,text){return type+':'+String(text).toLocaleLowerCase()}
+function itemKey(type,text){const value=String(text).trim();return type==='zh-confuse'?type+':'+parseChars(value).slice().sort().join(''):type+':'+value.toLocaleLowerCase()}
 function addItem(data){const key=itemKey(data.type,data.text);let old=db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key);if(old){if(data.type==='zh-char')old.related=[...new Set([...(old.related||[]),...(data.related||[])])];if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples;}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();return 'updated'}db.items.push({id:makeId(),key,...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});return 'added'}
 $('saveAdd').onclick=()=>{
  const type=$('addType').value;let count=0,updated=0;
@@ -156,6 +173,70 @@ window.retry=()=>{session.round++;session.group.forEach(q=>q.result=null);sessio
 window.endSession=()=>{clearInterval(tick);if(session){const left=session.queue.length;alert(`今日训练结束，用时 ${fmt(elapsed())}。${left?'还有 '+left+' 个项目未开始，仍保留在复习库。':''}`)}session=null;$('session').classList.add('hidden');$('timer').textContent='00:00';renderHome()};
 $('printBtn').onclick=()=>{const arr=candidates();if(!arr.length)return;const groups=buildGroups(arr,3);let html='';groups.forEach((group,n)=>{html+=`<div class="sheet"><h2>${mode==='zh'?'中文':'英文'}默写 · 第 ${n+1} 组</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　完成时间：____________</p>`;group.forEach((q,j)=>html+=`<div class="print-q"><strong>${j+1}. ${esc(q.q.prompt)}</strong><div class="print-line"></div></div>`);html+='<p class="print-meta">本组完成后再核对答案。请勿提前查看正确答案。</p></div>'});$('printArea').innerHTML=html;window.print()};
 function renderLibrary(){const f=$('filter').value,items=db.items.filter(i=>f==='all'||(f==='en'?i.type==='en':i.type!=='en'));$('items').innerHTML=items.length?items.map(i=>{const title=i.type==='en'?`${i.text} — ${i.translation||'缺少中文提示'}`:i.text;const kind=i.type==='en'?'英文中译英':i.type==='zh-confuse'?'用户自定义混淆字组':'中文单字';return `<div class="listitem"><div class="row between"><div style="min-width:0;flex:1"><b>${esc(title)}</b><div class="note">${kind} · L${i.level||0} · 下次复习 ${esc(i.next||'未安排')}</div></div><button onclick="removeItem('${i.id}')">删除</button></div></div>`}).join(''):'<p class="note">暂无内容。请先添加错题。</p>'}
+// 批量内容导入：只新增/更新错题内容，不覆盖学习历史和复习进度。
+const BULK_TEMPLATE={format:'memory-helper-bulk-import',version:1,items:[]};
+const BULK_EXAMPLE={format:'memory-helper-bulk-import',version:1,items:[
+ {type:'zh-char',text:'示',related:['示范','表示','提示']},
+ {type:'zh-confuse',text:'的/得/地',rules:[{char:'的',rule:'用于修饰名词，表示性质或所属。'},{char:'得',rule:'放在动词或形容词后，引出程度或结果补充。'},{char:'地',rule:'放在修饰语后面，修饰后面的动作。'}],examples:[{prompt:'吃___很开心',answer:'得'},{prompt:'美丽___花朵',answer:'的'},{prompt:'认真___学习',answer:'地'}]},
+ {type:'en',text:'cliff',translation:'悬崖'},
+ {type:'en',text:'because',translation:'因为'},
+ {type:'en',text:'look after',translation:'照顾'}
+]};
+const AI_IMPORT_PROMPT=`请根据我提供的错题内容，整理成“记忆小助手”可导入的JSON。只输出合法JSON，不要Markdown代码围栏、解释或注释。\n\n格式：{"format":"memory-helper-bulk-import","version":1,"items":[...]}\n\n支持三种type：\n1) zh-char：中文单字。字段：type、text（一个汉字）、related（字符串数组，至少一个词语，且每个词语必须包含目标字）。例：{"type":"zh-char","text":"示","related":["示范","表示","提示"]}\n2) zh-confuse：用户自定义混淆字组。字段：type、text（用/分隔的2至5个汉字）、rules（数组，每项含char和rule，组内每个字都要有规则）、examples（数组，每项含prompt和answer；prompt必须用___标记一个填空位置，answer必须是该组中的一个字；每个字至少有一条例句）。例：{"type":"zh-confuse","text":"的/得/地","rules":[{"char":"的","rule":"修饰名词"},{"char":"得","rule":"补充程度或结果"},{"char":"地","rule":"修饰动作"}],"examples":[{"prompt":"吃___很开心","answer":"得"},{"prompt":"美丽___花朵","answer":"的"},{"prompt":"认真___学习","answer":"地"}]}\n3) en：英文中译英。字段：type、text（英文正确答案）、translation（中文提示）。例：{"type":"en","text":"cliff","translation":"悬崖"}\n\n请确保例句自然、语义明确、答案唯一；不要编造不确定的词义。相同内容只输出一次。若资料不足以生成合格例句，请不要猜测，列出需要我补充的信息（但JSON本身仍只包含可确认的项目）。`;
+function downloadText(name,text,mime='application/json'){const blob=new Blob([text],{type:mime+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+$('templateBtn').onclick=()=>downloadText('记忆小助手_批量导入空白模板.json',JSON.stringify(BULK_TEMPLATE,null,2));
+$('exampleBtn').onclick=()=>downloadText('记忆小助手_批量导入填写示例.json',JSON.stringify(BULK_EXAMPLE,null,2));
+$('promptBtn').onclick=()=>downloadText('记忆小助手_AI生成内容说明.txt',AI_IMPORT_PROMPT,'text/plain');
+function normalizeBulkEntry(raw,index){
+ const row=index+1;if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error(`第${row}项不是对象`);
+ const type=String(raw.type||'').trim(),text=String(raw.text??'').trim();
+ if(!['zh-char','zh-confuse','en'].includes(type))throw Error(`第${row}项：type必须是zh-char、zh-confuse或en`);
+ if(!text)throw Error(`第${row}项：text不能为空`);
+ if(type==='zh-char'){
+  if(Array.from(text).length!==1)throw Error(`第${row}项：zh-char的text必须是一个汉字`);
+  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x).trim()).filter(Boolean):[];
+  if(!related.length||related.some(w=>!w.includes(text)))throw Error(`第${row}项：related必须是非空数组，且每个词语都包含目标字“${text}”`);
+  return {type,text,related:[...new Set(related)]};
+ }
+ if(type==='zh-confuse'){
+  const chars=parseChars(text);
+  if(chars.length<2||chars.length>5||new Set(chars).size!==chars.length)throw Error(`第${row}项：混淆字组须包含2～5个不同汉字，text用“/”分隔`);
+  if(!Array.isArray(raw.rules)||!Array.isArray(raw.examples))throw Error(`第${row}项：rules和examples必须是数组`);
+  const rules=raw.rules.map(r=>({char:String(r?.char||'').trim(),rule:String(r?.rule||'').trim()})).filter(r=>r.char&&r.rule);
+  const examples=raw.examples.map(x=>({prompt:String(x?.prompt||'').trim().replace(/_{2,}/g,'___'),answer:String(x?.answer||'').trim()})).filter(x=>x.prompt&&x.answer);
+  const missingRules=chars.filter(c=>!rules.some(r=>r.char===c));if(missingRules.length)throw Error(`第${row}项：缺少混淆字规则：${missingRules.join('、')}`);
+  const invalid=examples.filter(x=>!x.prompt.includes('___')||!chars.includes(x.answer));if(!examples.length||invalid.length)throw Error(`第${row}项：examples须有题目，prompt含___，answer必须是混淆字组中的一个字`);
+  const missingExamples=chars.filter(c=>!examples.some(x=>x.answer===c));if(missingExamples.length)throw Error(`第${row}项：以下字缺少例句：${missingExamples.join('、')}`);
+  return {type,text:chars.join('/'),rules,examples};
+ }
+ const translation=String(raw.translation??'').trim();if(!translation)throw Error(`第${row}项：英文项目必须填写translation中文提示`);
+ return {type,text,translation};
+}
+function findExisting(data){const key=itemKey(data.type,data.text);return db.items.find(i=>i.key===key||itemKey(i.type,i.text)===key)}
+$('bulkFile').onchange=async e=>{
+ pendingBulk=null;$('applyBulkBtn').disabled=true;$('bulkPreview').textContent='正在读取并检查文件…';const file=e.target.files?.[0];if(!file)return;
+ try{
+  const obj=JSON.parse(await file.text()),rawItems=Array.isArray(obj)?obj:obj?.items;
+  if(!Array.isArray(rawItems))throw Error('文件格式不正确：顶层必须包含items数组。请使用本App提供的模板。');
+  if(obj.format&&obj.format!=='memory-helper-bulk-import')throw Error('format标识不正确，请使用记忆小助手批量导入模板。');
+  const normalized=[],errors=[],keys=new Set();
+  rawItems.forEach((raw,index)=>{try{const data=normalizeBulkEntry(raw,index),key=itemKey(data.type,data.text);if(keys.has(key))throw Error(`第${index+1}项：文件中存在重复内容（${data.text}）`);keys.add(key);normalized.push(data)}catch(err){errors.push(err.message)}});
+  const added=normalized.filter(x=>!findExisting(x)).length,updated=normalized.length-added;
+  pendingBulk={items:normalized,errors,added,updated};
+  let html=`<b>导入检查结果</b><br>文件共${rawItems.length}项；有效${normalized.length}项；预计新增${added}项；预计更新${updated}项。`;
+  if(errors.length)html+='<br><br><b style="color:#a52222">以下项目存在问题，必须修正文件后重新导入：</b><br>'+errors.map(esc).join('<br>');
+  else if(!normalized.length)html+='<br>文件中没有可导入的内容。';
+  else html+='<br><br>确认导入后，已存在项目只更新词语、规则、例句或中文提示；原有复习等级、下次复习日期、错误次数和学习历史均保留。';
+  $('bulkPreview').innerHTML=html;$('applyBulkBtn').disabled=!!errors.length||!normalized.length;
+ }catch(err){pendingBulk=null;$('bulkPreview').textContent='无法读取文件：'+err.message;$('applyBulkBtn').disabled=true}
+};
+$('applyBulkBtn').onclick=()=>{
+ if(!pendingBulk||!pendingBulk.items.length)return;
+ if(!confirm(`确认导入吗？\n新增：${pendingBulk.added}项\n更新：${pendingBulk.updated}项\n原有学习记录和复习进度会保留。`))return;
+ let added=0,updated=0;
+ for(const data of pendingBulk.items){const old=findExisting(data);if(old){old.text=data.text;old.key=itemKey(data.type,data.text);if(data.type==='zh-char')old.related=data.related;if(data.type==='zh-confuse'){old.rules=data.rules;old.examples=data.examples}if(data.type==='en')old.translation=data.translation;old.updated=new Date().toISOString();updated++}else{db.items.push({id:makeId(),key:itemKey(data.type,data.text),...data,level:0,next:dateAt(1),fail:0,seen:0,created:new Date().toISOString()});added++}}
+ save();pendingBulk=null;$('bulkFile').value='';$('bulkPreview').textContent=`✓ 导入完成：新增${added}项，更新${updated}项。原有复习进度和学习历史已保留。`;$('applyBulkBtn').disabled=true;renderLibrary();renderHome();
+};
 $('filter').onchange=renderLibrary;window.removeItem=id=>{if(!confirm('确定删除此项目？'))return;db.items=db.items.filter(i=>i.id!==id);save();renderLibrary();renderHome()};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='记忆小助手备份-'+dateAt()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.items)||!Array.isArray(obj.history))throw Error();if(!confirm('导入将替换当前全部数据，是否继续？'))return;db=obj;save();renderLibrary();renderHome();alert('导入成功。')}catch{alert('备份文件格式不正确。')}e.target.value=''};
 $('unlock').onclick=()=>{const p=$('pin').value;if(!/^\d{4,6}$/.test(p)){$('pinMsg').textContent='请输入4～6位数字';return}if(db.pin===null){db.pin=p;save()}else if(db.pin!==p){$('pinMsg').textContent='密码错误';return}unlocked=true;renderRecords()};$('lock').onclick=()=>{unlocked=false;$('pin').value='';renderRecords()};
