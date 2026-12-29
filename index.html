@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b42335">
 <link rel="manifest" href="manifest.webmanifest">
-<title>记忆小助手 V1.11</title>
+<title>记忆小助手 V1.13</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;background:#f5f6f8;--red:#b42335;--muted:#68717d;--line:#e5e8ed}
 *{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 15px 90px}
@@ -18,7 +18,7 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 .preview-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f1f3f6;padding:4px 0 10px}
 .preview-toolbar strong{font-size:14px;white-space:nowrap}
 .preview-paper{max-width:900px;min-height:80vh;margin:0 auto;background:#fff;padding:12mm;box-shadow:0 2px 16px #0001;color:#111;font-size:10.5pt;line-height:1}
-.preview-paper .sheet h2{font-size:16px;text-align:center;margin:0 0 12px}.preview-paper .print-meta{font-size:12px;margin:0 0 10px}.preview-paper .print-group{border:1px solid #bbb;border-radius:8px;padding:10px;margin:0 0 10px}.preview-paper .print-group-title{font-weight:700;margin:0 0 8px}.preview-paper .print-q{padding:7px 0;border-bottom:1px solid #ddd;white-space:pre-line;line-height:1.5}.preview-paper .print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.preview-paper .print-foot{font-size:12px;line-height:1.3;margin-top:8px;color:#444}
+.preview-paper .sheet h2{font-size:16px;text-align:center;margin:0 0 12px}.preview-paper .print-meta{font-size:12px;margin:0 0 10px}preview-paper .print-q{padding:7px 0;border-bottom:1px solid #ddd;white-space:pre-line;line-height:1.5}.preview-paper .print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.preview-paper .print-foot{font-size:12px;line-height:1.3;margin-top:8px;color:#444}
 .en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}
 .en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}
 .en-print-table th:first-child,.en-print-table td:first-child{width:42%}
@@ -28,13 +28,13 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 @media(max-width:600px){.preview-paper{padding:6mm}.preview-toolbar button{padding:10px;font-size:13px}}
 @media(min-width:800px){.app{padding-left:28px;padding-right:28px}header{margin-left:-28px;margin-right:-28px}.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}}
 @media(max-width:430px){.app{padding-left:11px;padding-right:11px}header{margin-left:-11px;margin-right:-11px}.tabs button{min-width:calc(50% - 5px)}.card{padding:14px}.grid{gap:8px}}
-@media print{@page{size:A4;margin:10mm}body{background:#fff}.app,.preview-screen{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}.print-group{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid}.print-group-title{font-size:10.5pt;font-weight:700;margin:0 0 2mm}.print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}.en-print-table th:first-child,.en-print-table td:first-child{width:42%}.en-print-table tbody td{height:11mm}.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}
+@media print{@page{size:A4;margin:10mm}body{background:#fff}.app,.preview-screen{display:none!important}.print-only{display:block!important;color:#111;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1}.sheet{padding:0;page-break-after:auto}.sheet h2{font-size:10.5pt;line-height:1;text-align:center;margin:0 0 3mm}.print-meta{font-size:10.5pt;line-height:1;margin:0 0 2mm;color:#333}print-q{border-bottom:1px solid #ddd;padding:2mm 0;white-space:pre-line;font-size:10.5pt;line-height:1;break-inside:avoid}.print-q strong{font-size:10.5pt;line-height:1;font-weight:500}.print-line{height:5mm;border-bottom:1px solid #777;margin-top:1.5mm}.print-subline{display:inline-block;min-width:25mm;border-bottom:1px solid #777;margin:0 2mm}.print-foot{font-size:10.5pt;line-height:1;margin-top:2mm;color:#444}.en-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5pt;line-height:1}.en-print-table th,.en-print-table td{border:1px solid #777;padding:2.2mm 3mm;text-align:left;vertical-align:middle}.en-print-table th:first-child,.en-print-table td:first-child{width:42%}.en-print-table tbody td{height:11mm}.en-write-line{display:block;height:6mm;border-bottom:1px solid #777}
 .english-answer{line-height:1.7}.english-full{font-size:20px;letter-spacing:.3px}.english-detail{margin-top:4px}.speak-btn{margin-top:9px;background:#e8f0ff;color:#174a8b;padding:9px 13px;min-height:38px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>📖 记忆小助手</h1><small>V1.11 · 错题库密码保护 · 混淆字拼音提示 · 英式英语朗读</small></header>
+<header><h1>📖 记忆小助手</h1><small>V1.13 · 不分组 · 全量盲测与纠错 · 独立计时</small></header>
 <nav class="tabs">
 <button data-tab="home" class="primary">今日复习</button><button data-tab="add">添加错题</button><button data-tab="library">错题库</button><button data-tab="records">学习记录 🔒</button>
 </nav>
@@ -42,16 +42,13 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
  <div class="card">
   <div class="row between"><div><h2>今天的学习</h2><span class="pill" id="modeLabel">中文模式</span></div><select id="mode" style="width:125px"><option value="zh">中文</option><option value="en">英文</option></select></div>
   <div class="grid"><div class="stat"><small>今日可练习项目</small><b id="dueCount">0</b></div><div class="stat"><small>本次用时</small><b id="timer">00:00</b></div></div>
-  <p class="note" id="homeNote">每组固定5个复习项目；一个项目可包含多个空格。默认20分钟，可自行调整。</p>
-  <div class="actions"><button class="primary" id="startBtn">开始今日盲测</button><button id="printBtn">🖨 打印今日默写卷</button></div>
+  <p class="note" id="homeNote">默认每次练习15项。一次显示并批改本次全部项目；计时从开始练习起，直到手动确认结束。</p>
+  <div class="actions"><button class="primary" id="startBtn">开始练习</button><button id="printBtn">🖨 打印本次练习</button></div>
  </div>
  <div class="card">
-  <h2>训练与打印设置</h2>
-  <div class="grid">
-   <div><label for="dailyMinutes">每日训练时长（分钟）</label><input id="dailyMinutes" type="number" min="5" max="90" step="5" value="20"></div>
-   <div><label for="printGroups">本次打印组数</label><input id="printGroups" type="number" min="1" max="30" step="1" value="3"></div>
-  </div>
-  <p class="field-help">每日训练时长初始为20分钟，可设置5～90分钟。到时后完成当前轮次，不再开始下一组。每组固定5个复习项目；一个项目可以包含多个填空或例句。</p>
+  <h2>本次练习设置</h2>
+  <label for="practiceCount">本次练习项目数</label><input id="practiceCount" type="number" min="1" max="500" step="1" value="15">
+  <p class="field-help">默认15项。这里填写的是本次完整练习的项目数量，不分组。一个项目即使包含多个填空或例句，也只计1项。打印、盲测和提交批改使用同一个数量。计时独立运行，不会因数量或用时自动结束。</p>
   <div id="printPreview" class="preview note">正在计算本次默写量…</div>
   <button id="previewPrintBtn" style="width:100%;margin-top:9px">预览本次默写内容</button>
  </div>
@@ -128,8 +125,8 @@ input,textarea,select{font:inherit;border:1px solid #cdd4de;border-radius:10px;p
 const KEY='memory_helper_v1';
 let db=loadDB(),mode='zh',session=null,tick=null,unlocked=false,pendingBulk=null;
 const $=id=>document.getElementById(id);
-function emptyDB(){return {items:[],history:[],pin:null,settings:{dailyMinutes:20}}}
-function loadDB(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||!Array.isArray(v.items))return emptyDB();if(!Array.isArray(v.history))v.history=[];if(!('pin'in v))v.pin=null;if(!v.settings)v.settings={dailyMinutes:20};return v}catch{return emptyDB()}}
+function emptyDB(){return {items:[],history:[],pin:null,settings:{practiceCount:15}}}
+function loadDB(){try{const v=JSON.parse(localStorage.getItem(KEY));if(!v||!Array.isArray(v.items))return emptyDB();if(!Array.isArray(v.history))v.history=[];if(!('pin'in v))v.pin=null;if(!v.settings)v.settings={};if(!Number.isFinite(Number(v.settings.practiceCount))){const legacy=Number(v.settings.printGroups);v.settings.practiceCount=legacy>0?legacy*5:15}return v}catch{return emptyDB()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('保存失败：浏览器存储空间可能不足。请先导出备份。')}}
 function makeId(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
 function dateAt(days=0){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -139,39 +136,47 @@ function splitOptionalLines(s){if(!String(s||'').trim())return [];const a=String
 function splitWords(s){return String(s||'').split(/[，,、;；\n]/).map(x=>x.trim()).filter(Boolean)}
 function parseChars(s){return Array.from(String(s||'').replace(/[\s，,、;；|]+/g,'/').split('/').map(x=>x.trim()).filter(Boolean).join(''))}
 function isMode(i){return mode==='en'?i.type==='en':i.type!=='en'}
-function due(){return db.items.filter(i=>isMode(i)&&(i.next||dateAt())<=dateAt()).sort((a,b)=>(Number(b.pendingCorrection===true)-Number(a.pendingCorrection===true))||(b.fail||0)-(a.fail||0)||(a.next||'').localeCompare(b.next||''))}
+function due(){
+ // 已进入长期复习周期且到期的项目优先；未完成纠错另列在其后。
+ return db.items.filter(i=>isMode(i)&&i.pendingCorrection!==true&&(Number(i.seen||0)>0||Number(i.level||0)>0||!!i.lastPracticed)&&(i.next||dateAt())<=dateAt())
+  .sort((a,b)=>(a.next||'').localeCompare(b.next||'')||(b.fail||0)-(a.fail||0));
+}
 function candidates(){
  const dueItems=due(),dueIds=new Set(dueItems.map(i=>i.id));
- // Unfinished first-blind-test errors stay pending until a later attempt is written correctly.
+ // 上次练习中未完成纠错的项目，排在周期到期项目之后、新题之前。
  const pending=db.items.filter(i=>isMode(i)&&i.pendingCorrection===true&&!dueIds.has(i.id))
   .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
  const pendingIds=new Set([...dueItems,...pending].map(i=>i.id));
- // New entries join today's blind test after due and pending-correction items.
+ // 新入库且尚未完成首次盲测的项目，最后加入。
  const fresh=db.items.filter(i=>isMode(i)&&Number(i.seen||0)===0&&!pendingIds.has(i.id))
   .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
  return dueItems.concat(pending,fresh);
 }
-function selectedCandidates(){const n=Math.max(1,Math.min(30,Number($('printGroups')?.value||db.settings?.printGroups)||3));return candidates().slice(0,n*5)}
-function dailyMinutes(){const n=Number(db.settings?.dailyMinutes||20);return Math.min(90,Math.max(5,Number.isFinite(n)?n:20))}
-function durationSeconds(){return dailyMinutes()*60}
+function practiceCount(){const n=Number(db.settings?.practiceCount||15);return Math.max(1,Math.min(500,Number.isFinite(n)?Math.floor(n):15))}
+function selectedCandidates(){const raw=Number($('practiceCount')?.value||db.settings?.practiceCount||15);const n=Math.max(1,Math.min(500,Number.isFinite(raw)?Math.floor(raw):15));return candidates().slice(0,n)}
 function show(tab){document.querySelectorAll('section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('primary',x.dataset.tab===tab));if(tab==='home')renderHome();if(tab==='library')renderLibrary();if(tab==='records')renderRecords()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $('mode').onchange=e=>{mode=e.target.value;$('modeLabel').textContent=mode==='zh'?'中文模式':'英文模式';renderHome()};
-$('dailyMinutes').onchange=e=>{const n=Math.min(90,Math.max(5,Number(e.target.value)||20));db.settings={...(db.settings||{}),dailyMinutes:n};save();renderHome()};
-$('printGroups').oninput=renderPrintPreview;
-$('printGroups').onchange=e=>{const n=Math.min(30,Math.max(1,Number(e.target.value)||3));db.settings={...(db.settings||{}),printGroups:n};save();e.target.value=n;renderPrintPreview()};
+$('practiceCount').oninput=renderPrintPreview;
+$('practiceCount').onchange=e=>{const n=Math.max(1,Math.min(500,Math.floor(Number(e.target.value)||15)));db.settings={...(db.settings||{}),practiceCount:n};save();e.target.value=n;renderPrintPreview();renderHome()};
 function renderHome(){
- const ready=due(),all=db.items.filter(isMode),pool=candidates(),pending=pool.filter(i=>i.pendingCorrection===true).length,fresh=pool.filter(i=>Number(i.seen||0)===0&&i.pendingCorrection!==true).length;
+ const ready=due(),readyIds=new Set(ready.map(i=>i.id)),all=db.items.filter(isMode),pool=candidates(),selected=selectedCandidates(),pending=selected.filter(i=>i.pendingCorrection===true).length,fresh=selected.filter(i=>Number(i.seen||0)===0&&i.pendingCorrection!==true).length,selectedDue=selected.filter(i=>readyIds.has(i.id)).length;
  $('dueCount').textContent=pool.length;
- $('startBtn').disabled=!!session||!pool.length;
- $('printBtn').disabled=!pool.length;
- $('startBtn').textContent=pool.length?'开始今日盲测':(all.length?'暂无可练习内容':'先添加错题');
- $('printBtn').textContent=pool.length?'🖨 打印今日默写':'🖨 暂无可打印内容';
- $('homeNote').textContent=pool.length?`今日可练习${pool.length}项：到期复习${ready.length}项，待完成纠错${pending}项，新入库首次盲测${fresh}项。每组5个项目；训练时长${dailyMinutes()}分钟。`:(all.length?'今天没有到期复习项目，也没有尚未练习的新项目。已练习内容会按盲测结果在到期后再次出现。':'当前模式还没有错题，请先添加内容。');
- $('dailyMinutes').value=dailyMinutes();$('printGroups').max=30;$('printGroups').value=db.settings?.printGroups||$('printGroups').value||3;
+ $('startBtn').disabled=!!session||!selected.length;
+ $('printBtn').disabled=!selected.length;
+ $('startBtn').textContent=selected.length?`开始练习（${selected.length}项）`:(all.length?'暂无可练习内容':'先添加错题');
+ $('printBtn').textContent=selected.length?`🖨 打印本次练习（${selected.length}项）`:'🖨 暂无可打印内容';
+ $('homeNote').textContent=pool.length?`当前可安排${pool.length}项；本次设置${practiceCount()}项，实际安排${selected.length}项。顺序：周期到期${selectedDue}项 → 待完成纠错${pending}项 → 新入库未盲测${fresh}项。一次完成本次全部项目，不分组；计时需手动结束。`:(all.length?'当前模式暂无到期、待纠错或未盲测项目。':'当前模式还没有错题，请先添加内容。');
+ $('practiceCount').value=practiceCount();
  renderPrintPreview();if(session)renderSession()
 }
-function renderPrintPreview(){const pool=candidates(),maxGroups=Math.ceil(pool.length/5),requested=Math.max(1,Math.min(30,Number($('printGroups').value)||1)),n=Math.min(requested,maxGroups),selected=pool.slice(0,n*5);let html=`<b>本次默写预览</b><br>可安排：${pool.length}个复习项目（${maxGroups}组）；本次打印：${n}组、${selected.length}个项目。每组固定5个项目，一个项目即使含多个空格也只计1项。`;if(!selected.length)html+='<br>当前模式暂无可练习内容。';else{const groups=buildGroups(selected,n);html+='<br><br>'+groups.map((g,gi)=>`<div style="margin-top:9px;padding-top:7px;border-top:1px solid #ddd"><b>第${gi+1}组（${g.length}项）</b><br>${g.map((entry,j)=>`${j+1}. ${esc(entry.q.prompt).replace(/\n/g,'<br>')}`).join('<br>')}</div>`).join('')} $('printPreview').innerHTML=html}
+function renderPrintPreview(){
+ const pool=candidates(),requested=Math.max(1,Math.min(500,Math.floor(Number($('practiceCount').value)||practiceCount()))),selected=pool.slice(0,requested);
+ let html=`<b>本次默写预览</b><br>当前可安排：${pool.length}项；本次设定：${requested}项；实际安排：${selected.length}项。<br>安排顺序：周期到期项目 → 待完成纠错项目 → 新入库未盲测项目。`;
+ if(!selected.length)html+='<br>当前模式暂无可练习内容。';
+ else html+='<br><br>'+selected.map((item,n)=>{const q=makeQuestion(item);return `<div style="padding:6px 0;border-top:1px solid #ddd"><b>${n+1}.</b> ${esc(q.prompt).replace(/\n/g,'<br>')}</div>`}).join('');
+ $('printPreview').innerHTML=html
+}
 function itemLabel(i){if(i.type==='en')return `${i.translation||'（缺少中文提示）'} → 英文默写`;if(i.type==='zh-char')return `目标字「${i.text}」：${(i.related||[]).length?(i.related||[]).join('、'):'按拼音默写'}`;return `混淆字「${i.text}」：${(i.examples||[]).length}条例句`}
 
 function resetAddFields(){ $('wordText').value='';$('wordPinyin').value='';$('wordMeaning').value='';$('confChars').value='';$('confExamples').value='';$('enAnswers').value='';$('enHints').value='';$('enSyllables').value='';$('enIpa').value='';$('addMsg').textContent='';refreshPreviews() }
@@ -314,82 +319,138 @@ function makeQuestion(i){let prompt='',answer='';
  else {const ex=chooseConfExamples(i);prompt=ex.length?'请根据词语/句子和拼音提示填写汉字：\n'+ex.map((x,n)=>`${n+1}. ${x.prompt}（${x.pinyin||'拼音待补'}）`).join('\n'):'请先为该项目补充词语或句子。';answer=ex.map((x,n)=>`${n+1}. ${x.answer}（${x.pinyin||'拼音待补'}）`).join('\n')}
  return {id:i.id,prompt,answer,result:null,initialResult:i.pendingCorrection===true?false:null,finalized:false};
 }
-function buildGroups(items,maxGroups=3){const groups=[];for(let n=0;n<Math.min(maxGroups,Math.ceil(items.length/5));n++){const part=items.slice(n*5,(n+1)*5);if(part.length)groups.push(part.map(item=>({item,q:makeQuestion(item)})))}return groups}
-
-function elapsed(){return session?Math.floor((Date.now()-session.start)/1000):0}function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-$('startBtn').onclick=()=>{const all=selectedCandidates();if(!all.length)return;session={start:Date.now(),queue:all.map(i=>i.id),group:[],round:0,phase:'write',groupNum:0};nextGroup();clearInterval(tick);tick=setInterval(()=>{if(!session)return;$('timer').textContent=fmt(elapsed());const t=document.querySelector('.sessionTime');if(t)t.textContent=fmt(elapsed())+' / '+fmt(durationSeconds());if(elapsed()>=durationSeconds()&&session.phase==='between')endSession()},1000);renderHome()};
-function nextGroup(){if(!session)return;if(elapsed()>=durationSeconds()||!session.queue.length){endSession();return}let selected=[];while(session.queue.length&&selected.length<5){const id=session.queue.shift(),item=db.items.find(i=>i.id===id);if(!item)continue;selected.push(makeQuestion(item))}if(!selected.length){endSession();return}session.group=selected;session.round=0;session.groupNum++;session.phase='write';renderSession()}
-function renderSession(){if(!session)return;const s=session,time=elapsed();let h=`<div class="row between"><h2>第 ${s.groupNum} 组 · 第 ${s.round+1} 轮</h2><span class="pill sessionTime">${fmt(time)} / ${fmt(durationSeconds())}</span></div>`;if(time>=durationSeconds()-120)h+='<p class="note">⏰ 接近设定时长。完成当前轮次后即可结束，不再开启下一组。</p>';
- if(s.phase==='write'){h+='<p class="note">请在纸上按题号默写。此时不显示正确答案；写完后再查看答案并批改。</p>';s.group.forEach((q,n)=>h+=`<div class="question"><strong>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</strong></div>`);h+='<div class="actions"><button class="primary" onclick="beginGrade()">写完了 · 查看答案并批改</button><button onclick="endSession()">结束今日训练</button></div>'}
- else if(s.phase==='grade'){h+='<p class="note">对照纸上答案逐题核对。每道题都标记正确或错误后，提交本轮结果。</p>';s.group.forEach((q,n)=>{const answerHtml=db.items.find(i=>i.id===q.id)?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<div class="actions"><button class="${q.result===true?'good':''}" onclick="mark(${n},true)">✓ 正确</button><button class="${q.result===false?'bad':''}" onclick="mark(${n},false)">✕ 错误</button></div></div>`});h+='<button class="primary" style="width:100%" onclick="submitGrade()">提交本轮批改</button>'}
- else if(s.phase==='study'){h+='<p class="note">只学习本轮错误项。先观察规则和字形/拼写，再遮住答案尝试回忆。</p>';s.group.forEach((q,n)=>{const i=db.items.find(x=>x.id===q.id);const answerHtml=i?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<p class="note">${esc(hint(i))}</p></div>`});h+='<div class="actions"><button class="primary" onclick="retry()">记住了 · 重测错误项</button><button onclick="finishGroup()">暂时结束本组</button></div>'}
- else if(s.phase==='between'){const pending=s.group.filter(q=>!q.finalized).length;h+=pending?`<p>本组还有${pending}项未完成纠错，尚未进入复习周期。它们会保留在错题库，后续训练时继续出现。</p>`:`<p>本组已完成。`;h+=`${time>=durationSeconds()?'已达到设定时长，可以结束今日训练。':'可以继续下一组。'}</p><div class="actions"><button class="primary" onclick="nextGroup()" ${time>=durationSeconds()?'disabled':''}>下一组</button><button onclick="endSession()">结束今日训练</button></div>`}
- $('session').innerHTML=h;$('session').classList.remove('hidden')}
+function elapsed(){return session?Math.floor((Date.now()-session.start)/1000):0}
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function makeSessionQuestion(item){
+ const q=makeQuestion(item);
+ if(item.pendingCorrection===true){
+  const savedDate=item.pendingBlindDate||item.lastBlindDate||'';
+  if(!savedDate){
+   // 兼容旧版待纠错记录：旧数据没有日期时，按今天的首次结果处理。
+   q.initialResult=typeof item.pendingBlindResult==='boolean'?item.pendingBlindResult:false;
+   q.initialBlindDate=dateAt();
+  }else if(savedDate===dateAt()){
+   // 同一天再次练习，保留当天第一次盲测结果，不被重复盲测覆盖。
+   q.initialResult=typeof item.pendingBlindResult==='boolean'?item.pendingBlindResult:false;
+   q.initialBlindDate=savedDate;
+  }else{
+   // 跨日后开始新一天的盲测，重新记录当天首次结果。
+   q.initialResult=null;
+   q.initialBlindDate=null;
+  }
+ }
+ return q;
+}
+$('startBtn').onclick=()=>{
+ const all=selectedCandidates();if(!all.length)return;
+ session={start:Date.now(),items:all.map(makeSessionQuestion),current:[],round:0,phase:'write',startedOn:dateAt(),blindSubmitted:false};
+ session.current=session.items;
+ $('timer').textContent='00:00';
+ clearInterval(tick);
+ tick=setInterval(()=>{if(!session)return;$('timer').textContent=fmt(elapsed());const t=document.querySelector('.sessionTime');if(t)t.textContent=fmt(elapsed())},1000);
+ renderSession();$('session').scrollIntoView({behavior:'smooth',block:'start'});renderHome()
+};
+function renderSession(){
+ if(!session)return;
+ const s=session,time=elapsed(),total=s.items.length,current=s.current||[];
+ let h=`<div class="row between"><h2>本次练习 · ${total}项</h2><span class="pill sessionTime">${fmt(time)}</span></div>`;
+ if(s.phase==='write'){
+  const correction=s.blindSubmitted;
+  const resumedPending=current.some(q=>q.initialResult!==null&&q.initialResult!==undefined);
+  const writeNote=correction?`以下${current.length}项尚未写对，请重新默写。`:resumedPending?'本次包含上次未完成纠错的项目。它们可以重新盲测，但系统会保留其最初盲测结果，不会被本次结果覆盖。请一次完成本次全部项目。':'请一次完成本次全部项目的纸笔默写。此时不显示正确答案；写完后统一查看答案并批改。';
+  h+=`<p class="note">${writeNote}</p>`;
+  current.forEach((q,n)=>h+=`<div class="question"><strong>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</strong></div>`);
+  h+='<div class="actions"><button class="primary" onclick="beginGrade()">写完了 · 查看全部答案并批改</button><button onclick="endSession()">结束本次练习</button></div>';
+ }
+ else if(s.phase==='grade'){
+  const hasPriorBlind=current.some(q=>q.initialResult!==null&&q.initialResult!==undefined);
+  h+=`<p class="note">请对照纸上答案，逐项标记本次${s.blindSubmitted?'纠错重测':hasPriorBlind?'重新盲测（原首次结果保留）':'首次盲测'}结果。全部项目确认后一次提交。</p>`;
+  current.forEach((q,n)=>{
+   const answerHtml=db.items.find(i=>i.id===q.id)?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;
+   h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<div class="actions"><button class="${q.result===true?'good':''}" onclick="mark(${n},true)">✓ 正确</button><button class="${q.result===false?'bad':''}" onclick="mark(${n},false)">✕ 错误</button></div></div>`
+  });
+  h+='<button class="primary" style="width:100%" onclick="submitGrade()">提交全部批改结果</button><button style="width:100%;margin-top:8px" onclick="endSession()">结束本次练习</button>';
+ }
+ else if(s.phase==='study'){
+  h+='<p class="note">以下项目本次盲测未写对。查看正确答案和记忆提示后，只重新默写这些项目；完成后再次统一核对。</p>';
+  current.forEach((q,n)=>{const i=db.items.find(x=>x.id===q.id);const answerHtml=i?.type==='en'?englishAnswerHtml(q):`<div class="answer">正确答案：<strong>${esc(q.answer).replace(/\n/g,'<br>')}</strong></div>`;h+=`<div class="question"><b>${n+1}. ${esc(q.prompt).replace(/\n/g,'<br>')}</b>${answerHtml}<p class="note">${esc(hint(i))}</p></div>`});
+  h+='<div class="actions"><button class="primary" onclick="retry()">记住了 · 重新默写未正确项目</button><button onclick="endSession()">结束本次练习</button></div>';
+ }
+ else if(s.phase==='complete'){
+  h+=`<p>本次${total}项已经全部写对。</p><p>计时仍在继续。确认结束后，可以修改项目数量，再开始下一次练习。</p><button class="primary" style="width:100%" onclick="endSession()">确认结束本次练习</button>`;
+ }
+ $('session').innerHTML=h;$('session').classList.remove('hidden')
+}
 function hint(i){if(!i)return '先看正确答案，再遮住答案尝试回忆。';if(i.type==='zh-word')return '先根据拼音读出词语，再结合解释回忆完整词形；注意不要只写同音或近义词。';if(i.type==='zh-confuse')return '先读括号中的拼音，再结合词语或句子判断应填写哪个字。';if(i.type==='zh-char')return '观察目标字的结构，并结合不同关联词语记忆。';return '先理解中文提示，再按正确的字母顺序拼写英文。'}
-window.beginGrade=()=>{session.phase='grade';renderSession()};window.mark=(n,v)=>{session.group[n].result=v;renderSession()};
-function updateLongTerm(q,blindCorrect=q.result===true){
+window.beginGrade=()=>{if(!session)return;session.phase='grade';session.current.forEach(q=>q.result=null);renderSession()};
+window.mark=(n,v)=>{if(!session||!session.current[n])return;session.current[n].result=v;renderSession()};
+function updateLongTerm(q,blindCorrect=q.initialResult===true){
  const i=db.items.find(x=>x.id===q.id);if(!i)return;
  const ok=blindCorrect===true;i.seen=(i.seen||0)+1;i.fail=(i.fail||0)+(ok?0:1);
  const gaps=[1,2,4,7,14,30,60];
  if(ok){i.level=Math.min(6,(i.level||0)+1);i.next=dateAt(gaps[i.level]);}
  else{i.level=0;i.next=dateAt(1);}
- i.lastBlindResult=ok?'correct':'wrong';i.lastPracticed=dateAt();i.pendingCorrection=false;
- db.history.unshift({date:new Date().toISOString(),text:i.text,type:i.type,correct:ok,level:i.level,next:i.next});save()
+ i.lastBlindResult=ok?'correct':'wrong';i.lastBlindDate=q.initialBlindDate||i.pendingBlindDate||dateAt();i.lastPracticed=dateAt();i.pendingCorrection=false;
+ delete i.pendingBlindResult;delete i.pendingBlindDate;
+ db.history.unshift({date:new Date().toISOString(),blindDate:i.lastBlindDate,text:i.text,type:i.type,correct:ok,level:i.level,next:i.next});save()
 }
-function finalizeQuestion(q){
- if(q.finalized)return;
- // A wrong first blind-test answer is finalized only after a later correct attempt.
- const firstResult=q.initialResult===true;
- updateLongTerm(q,firstResult);
- q.finalized=true;
-}
+function finalizeQuestion(q){if(q.finalized)return;updateLongTerm(q,q.initialResult===true);q.finalized=true}
 function markPendingCorrection(q){
  const i=db.items.find(x=>x.id===q.id);if(!i)return;
- i.pendingCorrection=true;save();
+ i.pendingCorrection=true;i.pendingBlindResult=typeof q.initialResult==='boolean'?q.initialResult:false;i.pendingBlindDate=q.initialBlindDate||i.pendingBlindDate||dateAt();save()
 }
 window.submitGrade=()=>{
- const s=session;if(s.group.some(q=>q.result===null)){alert('请先标记全部题目的正确或错误。');return}
- s.group.forEach(q=>{
-  if(q.initialResult===null||q.initialResult===undefined)q.initialResult=q.result;
-  if(q.result===true&&!q.finalized)finalizeQuestion(q);
-  else if(q.result===false&&!q.finalized)markPendingCorrection(q);
+ const s=session;if(!s)return;
+ if(s.current.some(q=>q.result===null||q.result===undefined)){alert('请先标记本次所有项目的正确或错误。');return}
+ const wrong=[];
+ s.current.forEach(q=>{
+  const item=db.items.find(i=>i.id===q.id);if(!item)return;
+  // 首次盲测结果只记录一次。当天或之后再次进入盲测，不覆盖这个结果。
+  if(q.initialResult===null||q.initialResult===undefined){q.initialResult=q.result;q.initialBlindDate=dateAt();}
+  if(q.result===true){finalizeQuestion(q)}else{markPendingCorrection(q);wrong.push(q)}
  });
- const wrong=s.group.filter(q=>q.result===false&&!q.finalized);
- if(!wrong.length)s.phase='between';
- else if(s.round>=2){s.group=wrong;s.phase='between';}
- else{s.group=wrong.map(q=>({...q,result:null}));s.phase='study';}
+ save();
+ if(wrong.length){s.current=wrong;wrong.forEach(q=>{q.result=null});s.blindSubmitted=true;s.round++;s.phase='study'}
+ else{s.current=[];s.phase='complete'}
  renderSession();renderHome()
 };
-window.retry=()=>{session.round++;session.group.forEach(q=>q.result=null);session.phase='write';renderSession()};window.finishGroup=()=>{session.phase='between';renderSession()};
-window.endSession=()=>{clearInterval(tick);if(session){if(session.phase==='grade'){session.group.forEach(q=>{if(q.finalized||q.result===null)return;if(q.initialResult===null||q.initialResult===undefined)q.initialResult=q.result;if(q.result===true)finalizeQuestion(q);else markPendingCorrection(q)})}const left=session.queue.length,pending=session.group.filter(q=>!q.finalized).length;alert(`今日训练结束，用时 ${fmt(elapsed())}。${pending?'当前组有 '+pending+' 项尚未完成批改或纠错，不会进入复习周期，会保留在错题库中等待下次练习。':''}${left?'还有 '+left+' 个项目未开始，仍保留在复习库。':''}`)}session=null;$('session').classList.add('hidden');$('timer').textContent='00:00';renderHome()};
-function createPrintHtml(){
- const arr=selectedCandidates(),maxGroups=Math.ceil(arr.length/5),groups=buildGroups(arr,maxGroups);
- if(mode==='en'){
-  let html=`<div class="sheet"><p class="print-meta">日期：${dateAt()}</p>`;
-  groups.forEach(group=>{
-   html+='<table class="en-print-table"><tbody>';
-   group.forEach(entry=>{html+=`<tr><td>${esc(entry.item.translation||'')}</td><td><span class="en-write-line"></span></td></tr>`});
-   html+='</tbody></table>';
-  });
-  html+='</div>';return {html,groups};
+window.retry=()=>{if(!session)return;session.current.forEach(q=>{q.result=null});session.phase='write';renderSession()};
+window.endSession=()=>{
+ if(!session)return;
+ const elapsedText=fmt(elapsed());
+ if(!confirm(`确认结束本次练习吗？\n本次用时：${elapsedText}。未提交的批改不会计入盲测结果。`))return;
+ // 若正在批改且所有项目都已标记，结束前按一次完整提交处理；部分标记不写入复习记录。
+ if(session.phase==='grade'&&session.current.length&&session.current.every(q=>q.result===true||q.result===false)){
+  window.submitGrade();
  }
- let html=`<div class="sheet"><h2>中文默写练习</h2><p class="print-meta">日期：${dateAt()}　姓名：____________　计划：${groups.length}组 / ${groups.reduce((n,g)=>n+g.length,0)}项</p>`;
- groups.forEach((group,n)=>{
-  html+=`<div class="print-group"><div class="print-group-title">第 ${n+1} 组（${group.length}项）</div>`;
-  group.forEach((entry,j)=>{
-   const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
-   html+=`<div class="print-q"><strong>${j+1}. ${lines.join('<br>')}</strong></div>`;
-  });
-  html+='<div class="print-foot">本组完成后再核对答案。</div></div>';
+ clearInterval(tick);
+ const pendingIds=new Set(db.items.filter(i=>i.pendingCorrection===true).map(i=>i.id));
+ const pendingCount=session.items.filter(q=>pendingIds.has(q.id)).length;
+ const completed=session.items.filter(q=>q.finalized).length;
+ const wasComplete=session.phase==='complete';
+ alert(`本次练习已结束，用时 ${elapsedText}。已完成复习周期登记：${completed}项。${pendingCount?'尚有 '+pendingCount+' 项待完成纠错，仍排在今日到期项目之后；再次练习时可重新盲测。':''}${!wasComplete&&session.phase==='write'?'当前未提交的默写不会改变首次盲测记录。':''}`);
+ session=null;$('session').classList.add('hidden');$('timer').textContent=elapsedText;renderHome()
+};
+function createPrintHtml(){
+ const items=selectedCandidates(),entries=items.map(item=>({item,q:makeQuestion(item)}));
+ if(mode==='en'){
+  let html=`<div class="sheet"><p class="print-meta">日期：${dateAt()}</p><table class="en-print-table"><tbody>`;
+  entries.forEach(entry=>{html+=`<tr><td>${esc(entry.item.translation||'')}</td><td><span class="en-write-line"></span></td></tr>`});
+  html+='</tbody></table></div>';return {html,entries};
+ }
+ let html=`<div class="sheet"><p class="print-meta">日期：${dateAt()}</p>`;
+ entries.forEach((entry,n)=>{
+  const lines=String(entry.q.prompt).split('\n').map(line=>esc(line).replace(/___/g,'<span class="print-subline">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
+  html+=`<div class="print-q"><strong>${n+1}. ${lines.join('<br>')}</strong></div>`;
  });
- html+='</div>';return {html,groups}
+ html+='</div>';return {html,entries}
 }
-function doPrint(){const {html,groups}=createPrintHtml();if(!groups.length){alert('当前模式没有可打印的复习项目。');return}$('printArea').innerHTML=html;window.print()}
+function doPrint(){const {html,entries}=createPrintHtml();if(!entries.length){alert('当前模式没有可打印的复习项目。');return}$('printArea').innerHTML=html;window.print()}
 $('printBtn').onclick=doPrint;
 function openPrintPreview(){
- const {html,groups}=createPrintHtml();
- if(!groups.length){alert('当前模式没有可预览的复习项目。');return}
- $('previewContent').innerHTML=html+`<p class="print-foot">预览共${groups.length}组，${groups.reduce((n,g)=>n+g.length,0)}项。</p>`;
+ const {html,entries}=createPrintHtml();
+ if(!entries.length){alert('当前模式没有可预览的复习项目。');return}
+ $('previewContent').innerHTML=html+`<p class="print-foot">预览共${entries.length}项，不分组。</p>`;
  $('previewScreen').classList.remove('hidden');$('previewScreen').setAttribute('aria-hidden','false');$('previewScreen').scrollTop=0;
 }
 function closePrintPreview(){$('previewScreen').classList.add('hidden');$('previewScreen').setAttribute('aria-hidden','true')}
@@ -527,7 +588,7 @@ $('applyBulkBtn').onclick=()=>{
  save();pendingBulk=null;$('bulkFile').value='';$('bulkPreview').textContent=`✓ 导入完成：新增${added}项，更新${updated}项。原有复习进度和学习历史已保留。`;$('applyBulkBtn').disabled=true;renderLibrary();renderHome();
 };
 $('filter').onchange=renderLibrary;window.removeItem=id=>{if(!confirm('确定删除此项目？'))return;db.items=db.items.filter(i=>i.id!==id);save();renderLibrary();renderHome()};
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='记忆小助手备份-'+dateAt()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.items)||!Array.isArray(obj.history))throw Error();if(!confirm('导入将替换当前全部数据，是否继续？'))return;db=obj;if(!db.settings)db.settings={dailyMinutes:20};save();renderLibrary();renderHome();alert('导入成功。')}catch{alert('备份文件格式不正确。')}e.target.value=''};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='记忆小助手备份-'+dateAt()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.items)||!Array.isArray(obj.history))throw Error();if(!confirm('导入将替换当前全部数据，是否继续？'))return;db=obj;if(!db.settings)db.settings={};if(!Number.isFinite(Number(db.settings.practiceCount))){const legacy=Number(db.settings.printGroups);db.settings.practiceCount=legacy>0?legacy*5:15}save();renderLibrary();renderHome();alert('导入成功。')}catch{alert('备份文件格式不正确。')}e.target.value=''};
 function checkSharedPin(inputId,msgId){
  const p=$(inputId).value;
  if(!/^\d{4,6}$/.test(p)){$(msgId).textContent='请输入4～6位数字';return false}
